@@ -1,0 +1,791 @@
+{
+  "nav": {
+    "home": "Início",
+    "about": "Sobre Nós",
+    "services": "Serviços",
+    "cta": "Contacto",
+    "news": "Notícias",
+    "promos": "Promoções",
+    "faq": "FAQ",
+    "login": "Entrar / Registar",
+    "access": "Aceder",
+    "catalog": "Catálogo",
+    "close": "Fechar",
+    "navigation": "Navegação",
+    "contact": "Contacto",
+    "allProducts": "Catálogo completo",
+    "solutions_one": "solução",
+    "solutions_other": "soluções",
+    "catalogNote": "Todos os produtos OMNI, organizados por campo de ação. Preços em USD.",
+    "catalogFootnote": "* Preços indicativos em USD. Podem ser pagos em USD ou segundo a taxa flutuante (segmento 3). O detalhe completo está em cada serviço."
+  },
+  "brand": {
+    "slogan": "Cibersegurança é Soberania",
+    "sub": "Soluções com IA local Parque Científico e Tecnológico de Havana",
+    "location": "Havana, Cuba",
+    "park": "Parque Científico e Tecnológico de Havana",
+    "alliance": "Aliança com a AGESP",
+    "support": "Suporte nível 3 Sistemas licenciados",
+    "footerText": "Empresa cubana do Parque Científico e Tecnológico de Havana. Incorporamos cibersegurança e IA local dentro da infraestrutura de cada organização, sem retirar os seus dados da rede.",
+    "rights": "Todos os direitos reservados.",
+    "priceNote": "Preços indicativos em USD. Podem ser pagos em USD ou segundo a taxa flutuante (segmento 3)."
+  },
+  "common": {
+    "viewDetails": "Ver mais detalhes",
+    "backToTop": "Voltar ao topo",
+    "back": "Voltar",
+    "contactUs": "Contactar",
+    "learnMore": "Saber mais",
+    "close": "Fechar",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "slide": "Imagem",
+    "of": "de",
+    "loading": "A carregar…",
+    "all": "Todos"
+  },
+  "home": {
+    "kicker": "Parque Científico e Tecnológico de Havana",
+    "titleA": "Cibersegurança é ",
+    "titleB": "Soberania",
+    "lead": "A OMNI incorpora soluções de cibersegurança e inteligência artificial diretamente na sua infraestrutura. Sem depender da nuvem. Com controlo total dos seus dados.",
+    "ctaPrimary": "Ver serviços",
+    "ctaSecondary": "Conhecer a OMNI",
+    "ecoLabel": "Ecossistema OMNI",
+    "ecoTitle": "Uma só plataforma, dentro da sua rede",
+    "ecoText": "Quatro campos de ação e vinte soluções que se instalam onde já opera. Sem infraestrutura nova, sem retirar os dados da organização.",
+    "ecoFoot": "Não vendemos infraestrutura. Incorporamos as nossas soluções dentro da que já tem.",
+    "statFields": "Campos",
+    "statSolutions": "Soluções",
+    "statLocal": "IA local",
+    "pillar1Title": "IA local",
+    "pillar1Text": "A análise acontece na sua rede. Os dados não viajam.",
+    "pillar2Title": "Suporte nível 3",
+    "pillar2Text": "Acompanhamento técnico especializado e contínuo.",
+    "pillar3Title": "Sistemas licenciados",
+    "pillar3Text": "Cada produto com licença, suporte e atualizações.",
+    "pillar4Title": "Implementação on-premise",
+    "pillar4Text": "Integra-se na infraestrutura que já opera.",
+    "fieldsKicker": "4 campos de ação",
+    "fieldsTitleA": "Um ecossistema completo para ",
+    "fieldsTitleB": "proteger e fazer crescer",
+    "fieldsTitleC": " a sua organização",
+    "fieldsLead": "Cada campo reúne soluções pensadas para necessidades reais: segurança, gestão, criatividade e formação.",
+    "exploreField": "Explorar campo",
+    "howKicker": "Como trabalhamos",
+    "howTitleA": "Tecnologia avançada, ",
+    "howTitleB": "sob o seu controlo",
+    "howLead": "A OMNI não obriga a mudar a sua infraestrutura. Fortalece-a a partir de dentro, com acompanhamento próximo em cada etapa.",
+    "howCardK": "Princípio OMNI",
+    "howCardV": "Os seus dados não saem da sua rede.",
+    "step1Title": "Avaliamos o seu ambiente",
+    "step1Text": "Compreendemos a sua infraestrutura e as necessidades reais antes de propor.",
+    "step2Title": "Incorporamos a solução",
+    "step2Text": "Implementamos dentro da sua rede, com IA local e altos níveis de cifragem.",
+    "step3Title": "Acompanhamos e damos suporte",
+    "step3Text": "Formação, suporte nível 3 e adaptações à sua organização.",
+    "featuredKicker": "Soluções em destaque",
+    "featuredTitleA": "Produtos prontos para ",
+    "featuredTitleB": "implementar na sua rede",
+    "seeAll": "Ver todos os serviços",
+    "whyKicker": "Porquê a OMNI",
+    "whyTitleA": "Confiança construída com ",
+    "whyTitleB": "princípios claros",
+    "whyLead": "Somos um projeto científico do Parque Científico e Tecnológico de Havana, em aliança com a AGESP. Trabalhamos para fortalecer a cibersegurança e a soberania tecnológica.",
+    "alliancePark": "Parque Científico e Tecnológico de Havana",
+    "allianceParkText": "Incubados e desenvolvidos no principal polo científico de Cuba.",
+    "allianceAgesp": "Aliança com a AGESP",
+    "allianceAgespText": "Uma aliança para levar soluções licenciadas e suporte real a cada organização.",
+    "commitments": "Compromissos da OMNI",
+    "newsKicker": "Atualidade e promoções",
+    "newsTitleA": "Novidades do ecossistema ",
+    "newsTitleB": "OMNI",
+    "promoLabel": "Promoção ativa",
+    "seePromos": "Ver promoções",
+    "finalKicker": "Próximo passo",
+    "finalTitle": "Leve a cibersegurança para a sua infraestrutura",
+    "finalLead": "Diga-nos o que precisa. Avaliamos o seu caso e propomos a solução OMNI adequada, com implementação local e suporte nível 3.",
+    "finalPrimary": "Falar com a OMNI",
+    "finalSecondary": "Explorar serviços"
+  },
+  "services": {
+    "heroKicker": "Serviços OMNI",
+    "heroTitleA": "Soluções que se incorporam à ",
+    "heroTitleB": "sua infraestrutura",
+    "heroLead": "Quatro campos, vinte soluções. IA local, suporte nível 3 e sistemas licenciados. Escolha um campo para explorar os seus serviços.",
+    "fieldsKicker": "Campos de ação",
+    "fieldsTitleA": "Escolha um campo para ver os seus ",
+    "fieldsTitleB": "serviços",
+    "fieldsLead": "Cada campo agrupa soluções pensadas para uma necessidade concreta. Selecione um para ver os seus serviços.",
+    "backToFields": "Voltar aos campos",
+    "seeServices": "Ver serviços",
+    "selectedField": "Campo selecionado",
+    "otherFields": "Outros campos",
+    "fieldServices": "Serviços do campo",
+    "priceFrom": "Desde",
+    "viewDetails": "Ver mais detalhes",
+    "hardware": "Hardware recomendado",
+    "description": "Descrição",
+    "idealFor": "Ideal para",
+    "includes": "Inclui",
+    "prices": "Preços",
+    "closeDetail": "Fechar detalhe",
+    "priceFootnote": "Preços indicativos em USD. Podem ser pagos em USD ou segundo a taxa flutuante (segmento 3). O valor final ajusta-se ao âmbito e às necessidades.",
+    "carousel1": "Implementação dentro da sua infraestrutura",
+    "carousel2": "Controlo e soberania dos dados",
+    "heroImageAlt": "Tecnologia e conectividade global",
+    "solutionsInField": "soluções neste campo"
+  },
+  "about": {
+    "heroKicker": "Sobre Nós",
+    "heroTitleA": "Tecnologia cubana para a ",
+    "heroTitleB": "soberania digital",
+    "heroLead": "A OMNI nasce no Parque Científico e Tecnológico de Havana para fortalecer a cibersegurança e a inteligência artificial com soluções que ficam dentro da sua infraestrutura.",
+    "whoKicker": "Quem somos",
+    "whoTitle": "Somos a OMNI",
+    "p1": "A OMNI é uma empresa cubana incubada no Parque Científico e Tecnológico de Havana, focada em melhorar a eficiência nacional através do fortalecimento da cibersegurança e da inteligência artificial.",
+    "p2": "Não vendemos infraestrutura. Incorporamos as nossas soluções diretamente dentro da infraestrutura do cliente, para que mantenha o controlo dos seus dados e operações.",
+    "p3": "Trabalhamos em aliança com a AGESP. Todos os nossos sistemas são licenciados e contam com suporte nível 3. Além disso, realizamos adaptações em função das necessidades próprias de cada organização.",
+    "point1": "IA local",
+    "point1Text": "Os modelos são executados dentro da sua rede.",
+    "point2": "Suporte nível 3",
+    "point2Text": "Especialistas disponíveis durante todo o ciclo.",
+    "point3": "On-premise",
+    "point3Text": "Implementação na infraestrutura que já tem.",
+    "principlesKicker": "Os nossos princípios",
+    "principlesTitleA": "Compromissos que ",
+    "principlesTitleB": "guiam cada solução",
+    "principlesLead": "A segurança não é apenas tecnologia: é uma forma de trabalhar. Estes princípios definem como concebemos, implementamos e acompanhamos cada projeto.",
+    "noteTitle": "Cibersegurança é Soberania",
+    "noteText": "Acreditamos que proteger a infraestrutura de uma organização é também proteger a sua autonomia.",
+    "partnersKicker": "Onde nasce a OMNI",
+    "partnersTitle": "Apoio científico e uma aliança real",
+    "partnersLead": "Um projeto científico com apoio institucional e uma aliança comercial sólida.",
+    "partnerPark": "Parque Científico e Tecnológico de Havana",
+    "partnerParkText": "Incubação, investigação e desenvolvimento no principal polo científico de Cuba.",
+    "partnerAgesp": "AGESP",
+    "partnerAgespText": "Aliança comercial para implementação, licenciamento e acompanhamento."
+  },
+  "contact": {
+    "heroKicker": "Contacto",
+    "heroTitleA": "Falemos do seu ",
+    "heroTitleB": "projeto",
+    "heroLead": "Diga-nos o que precisa de proteger ou melhorar. Avaliamos o seu caso e propomos a solução OMNI adequada à sua infraestrutura.",
+    "kicker": "Contacto",
+    "titleA": "Cada organização é ",
+    "titleB": "diferente",
+    "lead": "Por isso adaptamos cada solução à sua infraestrutura e às suas prioridades. Deixe-nos os seus dados e respondemos com uma proposta clara.",
+    "locationLabel": "Localização",
+    "locationValue": "Parque Científico e Tecnológico de Havana, Cuba",
+    "emailLabel": "Correio",
+    "emailValue": "contacto@omni.cu",
+    "emailNote": "(placeholder de demonstração)",
+    "b1": "Avaliação segundo a sua infraestrutura",
+    "b2": "IA local e soberania dos dados",
+    "b3": "Suporte nível 3 e sistemas licenciados",
+    "b4": "Adaptações à medida",
+    "name": "Nome",
+    "namePh": "O seu nome",
+    "company": "Empresa / Organização",
+    "companyPh": "Nome da organização",
+    "email": "Correio",
+    "emailPh": "nome@exemplo.com",
+    "interest": "Interessa-me",
+    "message": "Mensagem",
+    "messagePh": "Diga-nos brevemente o que precisa…",
+    "send": "Enviar mensagem",
+    "formNote": "Ao enviar, abre-se o seu cliente de correio com a mensagem preparada. Nenhuma informação é armazenada em servidores.",
+    "successTitle": "Mensagem preparada",
+    "successText": "O seu cliente de correio abriu com a mensagem pronta a enviar. Se não abriu, escreva para ",
+    "successAgain": "Escrever outra mensagem",
+    "optOther": "Outro",
+    "optTransversal": "Serviço transversal / Consultoria",
+    "faqTitle": "Perguntas frequentes",
+    "faqLead": "O que mais nos perguntam antes de começar.",
+    "faqLink": "Ver todas as perguntas"
+  },
+  "newsPage": {
+    "heroKicker": "Notícias",
+    "heroTitleA": "Atualidade do ecossistema ",
+    "heroTitleB": "OMNI",
+    "heroLead": "Novidades, contexto e avanços sobre cibersegurança, IA local e soberania tecnológica."
+  },
+  "promosPage": {
+    "heroKicker": "Promoções",
+    "heroTitleA": "Descontos e licenças ",
+    "heroTitleB": "especiais",
+    "heroLead": "Promoções definidas pela OMNI segundo produto, âmbito e campanha. Consulte as condições de cada uma.",
+    "disclaimer": "As promoções são definidas pela OMNI e podem variar segundo campanha, âmbito e disponibilidade. Os preços base são indicativos em USD.",
+    "appliesTo": "Aplica-se a",
+    "conditions": "Condições"
+  },
+  "login": {
+    "kicker": "Acesso",
+    "titleA": "O seu espaço ",
+    "titleB": "OMNI",
+    "lead": "Aceda para gerir licenças, suporte e documentação da sua organização.",
+    "visualTitle": "Acesso seguro",
+    "visualText": "As suas credenciais são validadas neste dispositivo. Esta demonstração não envia dados para nenhum servidor.",
+    "tabLogin": "Iniciar sessão",
+    "tabRegister": "Criar conta",
+    "welcome": "Bem-vindo de volta",
+    "welcomeSub": "Introduza as suas credenciais para continuar.",
+    "create": "Criar conta",
+    "createSub": "Registe a sua organização para aceder ao ecossistema OMNI.",
+    "fullName": "Nome completo",
+    "org": "Organização",
+    "email": "Correio",
+    "password": "Palavra-passe",
+    "confirm": "Confirmar palavra-passe",
+    "enter": "Entrar",
+    "createBtn": "Criar conta",
+    "note": "Demonstração funcional sem base de dados: a conta é guardada cifrada neste navegador.",
+    "errRequired": "Preencha todos os campos obrigatórios.",
+    "errEmail": "Escreva um correio válido.",
+    "errPassword": "A palavra-passe deve ter pelo menos 8 caracteres.",
+    "errMatch": "As palavras-passe não coincidem.",
+    "errExists": "Já existe uma conta com este correio neste navegador.",
+    "errCredentials": "Correio ou palavra-passe incorretos.",
+    "okRegister": "Conta criada. Já pode iniciar sessão.",
+    "sessionTitle": "Sessão iniciada",
+    "sessionText": "Bem-vindo ao seu espaço OMNI.",
+    "logout": "Terminar sessão",
+    "signedAs": "Sessão de",
+    "benefits1": "Licenças e renovações",
+    "benefits2": "Documentação técnica",
+    "benefits3": "Suporte nível 3"
+  },
+  "faq": {
+    "heroKicker": "FAQ",
+    "heroTitleA": "Perguntas ",
+    "heroTitleB": "frequentes",
+    "heroLead": "Tudo o que precisa de saber antes de incorporar uma solução OMNI.",
+    "kicker": "Antes de começar",
+    "title": "Respostas claras, sem rodeios",
+    "lead": "Se a sua pergunta não está aqui, escreva-nos e respondemos com gosto.",
+    "more": "Tem outra pergunta?",
+    "moreText": "Conte-nos o seu caso e respondemos com uma proposta concreta.",
+    "cta": "Falar com a OMNI",
+    "items": [
+      {
+        "q": "O que é a OMNI?",
+        "a": "A OMNI é uma empresa cubana do Parque Científico e Tecnológico de Havana. Concebe soluções de cibersegurança e inteligência artificial que se incorporam dentro da infraestrutura de cada organização."
+      },
+      {
+        "q": "A OMNI vende infraestrutura?",
+        "a": "Não. A OMNI não vende servidores nem equipamentos. Incorpora as suas soluções dentro da infraestrutura que o cliente já tem, para que conserve o controlo dos seus dados e operações."
+      },
+      {
+        "q": "Onde são instaladas as soluções?",
+        "a": "Na rede do cliente. Todo o processamento acontece dentro da organização, sem depender de serviços na nuvem."
+      },
+      {
+        "q": "O que significa IA local?",
+        "a": "Significa que os modelos de inteligência artificial são executados nos equipamentos do cliente. A informação não sai da organização e a análise continua a funcionar mesmo sem ligação à internet."
+      },
+      {
+        "q": "O que inclui o suporte nível 3?",
+        "a": "Atenção especializada para incidentes complexos, acompanhamento técnico, atualizações e adaptações segundo as necessidades de cada organização."
+      },
+      {
+        "q": "Como são licenciados os produtos?",
+        "a": "Cada produto é entregue com licença mensal ou anual, conforme o caso. A licença inclui suporte e atualizações dentro do período contratado."
+      },
+      {
+        "q": "Trabalham fora de Cuba?",
+        "a": "Sim. A OMNI atende organizações em Cuba e no estrangeiro, com implementação local e acompanhamento à distância quando o projeto o exige."
+      },
+      {
+        "q": "Como começo?",
+        "a": "Escreva-nos a partir da página de contacto. Avaliamos a sua infraestrutura, definimos o âmbito e propomos a solução adequada."
+      }
+    ]
+  },
+  "fields": {
+    "ciberseguridad": {
+      "name": "Cibersegurança",
+      "short": "Proteção, deteção e resposta com IA local.",
+      "description": "Soluções para proteger a sua infraestrutura, detetar ameaças e responder a incidentes. Tudo funciona com IA local e altos níveis de cifragem, dentro da sua própria rede."
+    },
+    "empresarial": {
+      "name": "Gestão Empresarial",
+      "short": "Gestão, conformidade e eficiência operacional.",
+      "description": "Ferramentas para organizar processos, cumprir normas e tornar o trabalho diário mais eficiente. Com rastreabilidade de evidências e implementação na sua própria infraestrutura."
+    },
+    "arte": {
+      "name": "Arte",
+      "short": "Marketplace, licenças e economia criativa.",
+      "description": "Soluções para vender e proteger obras de arte e música, com contratos, licenças e pagamentos seguros."
+    },
+    "sociedad": {
+      "name": "Sociedade",
+      "short": "Formação, inclusão digital e bem-estar coletivo.",
+      "description": "Plataformas para ensinar, comunicar e organizar comunidades. Funcionam em rede local, sem depender de serviços externos."
+    }
+  },
+  "principles": [
+    "Trabalhamos com respeito pelas leis de proteção de dados.",
+    "Utilizamos IA local sempre que seja razoavelmente possível.",
+    "Empregamos altos níveis de criptografia em todos os nossos produtos.",
+    "Estamos abertos à criação de projetos à medida e à colaboração institucional.",
+    "Acreditamos numa boa relação comercial em que ambas as partes ganham.",
+    "Todos os sistemas são licenciados e contam com suporte nível 3.",
+    "Realizamos adaptações de acordo com as necessidades próprias de cada organização."
+  ],
+  "products": {
+    "omni-socia-empresa": {
+      "tag": "SOC por equipamento",
+      "short": "Um centro de segurança tudo-em-um para vigiar, detetar e responder a ameaças na sua empresa.",
+      "description": "O Omni-SocIA Empresa reúne num único ecrã as ferramentas-chave de um centro de segurança (SOC): monitorização, deteção em equipamentos, proteção web, controlo de acessos e resposta automática. A IA local analisa o que acontece e recomenda ações concretas para mitigar cada incidente. Instala-se dentro da sua infraestrutura e os seus dados nunca saem da sua organização. Inclui Honey-Omni-AI para melhorar a aprendizagem do sistema.",
+      "idealFor": "Empresas que precisam de vigiar a sua rede e equipamentos a partir de um só lugar, com ajuda de IA local.",
+      "includes": [
+        "Consola única de segurança",
+        "IA local que recomenda ações",
+        "Integração com Honey-Omni-AI",
+        "Auditoria com registo encadeado",
+        "Implementação na sua infraestrutura"
+      ]
+    },
+    "omni-socia-for-business": {
+      "tag": "SOC por equipamento",
+      "short": "A versão avançada do SocIA para grandes organizações com várias sedes e ativos críticos.",
+      "description": "O Omni-SocIA for Business leva tudo o que a versão Empresa oferece para um nível superior. Pensado para grandes organizações com múltiplas sedes e equipamentos críticos. Acrescenta controlos enterprise, arranque estrito configurável sem licença, verificação de integridade em tempo de execução e auditoria avançada. Mantém a implementação local e a soberania total dos dados. Inclui Honey-Omni-AI e recomendações de IA para cada incidente.",
+      "idealFor": "Grandes organizações, operadores e entidades com múltiplas sedes ou infraestrutura crítica.",
+      "includes": [
+        "Tudo o que o SocIA Empresa inclui",
+        "Controlo por funções enterprise",
+        "Integridade em tempo de execução",
+        "Auditoria avançada",
+        "Multi-sede e ativos críticos"
+      ]
+    },
+    "omni-osint-el-vigilante": {
+      "tag": "Inteligência por análise",
+      "short": "Procura e organiza informação pública sobre pessoas, e-mails ou domínios num único relatório.",
+      "description": "O El Vigilante é uma plataforma de inteligência de fontes abertas (OSINT). Indica um objetivo (e-mail, telefone, pessoa ou domínio) e o sistema reúne informação pública, liga-a num grafo visual e gera um relatório forense pronto para revisão. Tem 34 motores de pesquisa, até 20 consultas avançadas e descarregamentos com evidência assinada (hash SHA-256). Funciona com modelos locais e deixa sempre a decisão final ao analista humano.",
+      "idealFor": "Equipas de segurança e analistas que precisam de investigar informação pública com rastreabilidade.",
+      "includes": [
+        "34 motores de análise",
+        "Grafo visual de relações",
+        "Relatório em 6 secções",
+        "Evidência com hash SHA-256",
+        "Modelos locais, sem nuvem"
+      ]
+    },
+    "honey-omni-ai": {
+      "tag": "Honeypots por unidade",
+      "short": "Iscos inteligentes que atraem atacantes para os detetar e aprender com os seus movimentos.",
+      "description": "O Honey-Omni-AI implementa honeypots: sistemas isco que parecem reais para atrair atividade maliciosa. Quando um atacante cai na armadilha, o sistema regista o que faz e usa IA para classificar e relacionar os eventos. Assim deteta ameaças antes que cheguem aos seus sistemas reais. É operado sob o seu controlo e integra-se com o Omni-SocIA para melhorar a sua aprendizagem.",
+      "idealFor": "Organizações que querem detetar ataques cedo e estudar o comportamento das ameaças.",
+      "includes": [
+        "Honeypots implementáveis",
+        "Classificação de eventos com IA",
+        "Correlação de atividade maliciosa",
+        "Integração com o SocIA",
+        "Controlo total do cliente"
+      ]
+    },
+    "look-omni-ai": {
+      "tag": "Pentesting por análise",
+      "short": "Revisa a sua rede como o faria um atacante autorizado e entrega um relatório de riscos.",
+      "description": "O Look-Omni-AI é uma plataforma web de testes de segurança (pentesting) para redes locais e superfícies expostas. Descobre os equipamentos ligados, deteta vulnerabilidades conhecidas (CVEs), ordena-as por risco e gera planos e relatórios claros. Opera dentro do seu ambiente e limita as consultas para fora, mantendo o controlo nas suas mãos.",
+      "idealFor": "Equipas técnicas que precisam de avaliar a segurança da rede sem expor dados a terceiros.",
+      "includes": [
+        "Inventário automático de ativos",
+        "Deteção de vulnerabilidades (CVEs)",
+        "Planos de remediação",
+        "Relatórios de risco",
+        "Operação local controlada"
+      ]
+    },
+    "omni-webprotections": {
+      "tag": "WAF / Anti-DDoS por app",
+      "short": "Protege os seus sites e aplicações web contra ataques, bots e tráfego malicioso.",
+      "description": "O Omni-WebProtections é um escudo gerido para aplicações web. Combina firewall de aplicações (WAF), proteção Anti-DDoS, controlo de bots e regras inteligentes. Inclui um painel para administrar vários sites, ver métricas e receber alertas. Adapta-se à infraestrutura do cliente e pode trabalhar com a Cloudflare no seu plano gratuito.",
+      "idealFor": "Organizações que publicam sites ou aplicações web e precisam de os proteger sem complexidade.",
+      "includes": [
+        "WAF e Anti-DDoS",
+        "Controlo anti-bot",
+        "Painel multi-site",
+        "Métricas e observabilidade",
+        "Regras de bloqueio automáticas"
+      ]
+    },
+    "omni-clearmail": {
+      "tag": "E-mail por caixa",
+      "short": "Filtra e-mails perigosos, centraliza a quarentena e dá visibilidade à equipa de segurança.",
+      "description": "O Omni-ClearMail protege o correio da sua organização. Analisa as mensagens com vários motores, deteta phishing e malware e coloca em quarentena o que for suspeito. Oferece painéis, relatórios e auditoria encadeada para que nada passe despercebido. Instala-se na sua rede e liga-se a gateways como o KSMG, com controlo de acesso por funções.",
+      "idealFor": "Empresas que precisam de controlar o e-mail corporativo e reduzir o risco de phishing.",
+      "includes": [
+        "Análise de e-mail multi-motor",
+        "Quarentena centralizada",
+        "Relatórios e auditoria",
+        "Controlo de acesso por funções",
+        "Integração com gateways de e-mail"
+      ]
+    },
+    "omni-traze": {
+      "tag": "Cibersegurança análise de traços",
+      "short": "Analisa registos e logs com IA local para reconstruir o que aconteceu num incidente.",
+      "description": "O Omni-Traze é um analisador de traços com IA local. Recebe ficheiros de logs, pastas ou fluxos em tempo real e normaliza, etiqueta e analisa em segundo plano. Permite fazer perguntas em linguagem natural (chat RAG) sobre o ocorrido e gera relatórios em Markdown, JSON, HTML ou PDF. Ideal para investigações internas e reconstrução de eventos.",
+      "idealFor": "Equipas que precisam de compreender incidentes revendo logs e evidências técnicas.",
+      "includes": [
+        "Ingestão de logs e traços",
+        "Análise com IA local",
+        "Chat para consultar evidência (RAG)",
+        "Relatórios em vários formatos",
+        "Painel de métricas"
+      ]
+    },
+    "omni-sentinel": {
+      "tag": "Deteção e resposta por equipamento",
+      "short": "Vigia vários locais ao mesmo tempo, deteta comportamentos suspeitos e bloqueia automaticamente.",
+      "description": "O Omni-Sentinel deteta, correlaciona e responde a ameaças em múltiplas sedes. Um agente em cada local lê os registos (SSH, Nginx, Apache, etc.), aplica regras e bloqueia ataques com ipset/nftables. A consola central une a informação por cliente, remove duplicados e usa IA local (Ollama) para explicar o que acontece. Inclui notificações por Telegram, painel com funções e assistente guiado.",
+      "idealFor": "Organizações com vários servidores ou sedes que precisam de deteção e bloqueio automáticos.",
+      "includes": [
+        "Agente por local + consola central",
+        "Bloqueio automático (ipset/nftables)",
+        "IA local com saída segura",
+        "Notificações por Telegram",
+        "Painel com funções e auditoria"
+      ]
+    },
+    "omni-pki": {
+      "tag": "Criptografia",
+      "short": "Emite e gere certificados digitais para assinar, cifrar e criar confiança nos seus sistemas.",
+      "description": "O Omni-PKI é uma infraestrutura de chave pública (PKI) para criar e administrar certificados digitais X.509. Permite ter uma autoridade certificadora própria (raiz e intermédia), assinatura digital (CAdES/XAdES/PAdES), carimbo de tempo, controlo de acesso com MFA e auditoria encadeada. Tudo opera na rede interna, com abordagem BYOK (as suas chaves, sob o seu controlo).",
+      "idealFor": "Organizações que precisam de certificados próprios, assinatura digital e controlo criptográfico interno.",
+      "includes": [
+        "Autoridade certificadora própria",
+        "Assinatura digital e carimbo de tempo",
+        "MFA e controlo por funções",
+        "Auditoria encadeada por hash",
+        "Operação em rede interna"
+      ]
+    },
+    "omni-plan": {
+      "tag": "Conformidade por unidade",
+      "short": "Organiza planos, indicadores, riscos e evidências de conformidade num só lugar.",
+      "description": "O Omni-Plan é uma plataforma para gerir a conformidade normativa e o planeamento da organização. Liga objetivos estratégicos, indicadores (KPIs), riscos, ações de melhoria e evidências. Facilita auditorias porque tudo fica rastreado: o que foi planeado, quem o fez e que evidência o suporta. Implementa-se na sua infraestrutura com acesso seguro (TLS 1.3).",
+      "idealFor": "Empresas e instituições que precisam de organizar o seu sistema de gestão e estar prontas para auditorias.",
+      "includes": [
+        "Planeamento estratégico e KPIs",
+        "Gestão de riscos e conformidade",
+        "Evidências rastreáveis",
+        "Controlo interno e qualidade",
+        "Portal de operação seguro"
+      ]
+    },
+    "omni-consult": {
+      "tag": "RAG por unidade",
+      "short": "Um consultor interno que responde a perguntas usando o conhecimento da sua própria organização.",
+      "description": "O Omni-Consult é uma plataforma de consultas com IA (RAG) que aprende com os documentos da sua empresa: legais, técnicos, comerciais ou de saúde. As equipas fazem perguntas e recebem respostas baseadas no conhecimento corporativo, sem enviar dados para a internet. Permite áreas isoladas por domínio e permissões por utilizador.",
+      "idealFor": "Organizações com muito conhecimento interno que querem respostas rápidas e seguras.",
+      "includes": [
+        "Consultas em linguagem natural",
+        "Conhecimento corporativo privado",
+        "Áreas isoladas por domínio",
+        "Permissões por utilizador",
+        "Funciona sem internet"
+      ]
+    },
+    "omni-iotcra": {
+      "tag": "Conformidade por app",
+      "short": "Ajuda fabricantes IoT a organizar evidências e cumprir o Regulamento de Ciber-resiliência (CRA).",
+      "description": "O Omni-IoTCRA ajuda fabricantes de dispositivos IoT a organizar e manter a conformidade com o Regulamento de Ciber-resiliência (CRA, UE) e a NIS2. Centraliza evidências, processos e controlos associados aos requisitos regulamentares. Funciona com licenciamento offline (fail-closed) e é implementado como instância por cliente.",
+      "idealFor": "Fabricantes IoT que precisam de preparar e manter a conformidade CRA/NIS2.",
+      "includes": [
+        "Gestão de evidências CRA/NIS2",
+        "Controlos e processos rastreáveis",
+        "Licenciamento 100% offline",
+        "Instância por cliente",
+        "Acompanhamento da conformidade"
+      ]
+    },
+    "omni-vpn": {
+      "tag": "Conectividade segura",
+      "short": "Ligação segura ao exterior com registo e rastreabilidade de cada sessão.",
+      "description": "O Omni-VPN permite ligar ao exterior de forma segura usando VPN com altos níveis de cifragem. O ponto-chave: mantém rastreabilidade completa. Cada saída fica registada, com evidência das sessões, para facilitar o controlo interno e a conformidade da organização.",
+      "idealFor": "Organizações que precisam de aceder a recursos externos sem perder controlo nem rastreabilidade.",
+      "includes": [
+        "VPN com cifragem forte",
+        "Registo de auditoria de sessões",
+        "Rastreabilidade de ligações",
+        "Controlo por organização",
+        "Implementação na sua infraestrutura"
+      ]
+    },
+    "traxia": {
+      "tag": "Transporte e logística por equipamento",
+      "short": "Plataforma completa para gerir transporte, frotas e logística de ponta a ponta.",
+      "description": "A Traxia (LOBO NEGRO) é uma plataforma de gestão de transporte e logística de ciclo completo. Inclui painel web com 19 ecrãs e 10 idiomas, API segura, aplicações para condutor e cliente, base de dados com geolocalização e um sistema de tarefas para e-mail, pagamentos e mapas. Pensada para operar com controlo total e rastreabilidade.",
+      "idealFor": "Empresas de transporte e logística que precisam de controlar operações, frota e clientes num só sistema.",
+      "includes": [
+        "Painel web (19 ecrãs, 10 idiomas)",
+        "Apps para condutor e cliente",
+        "API segura com JWT",
+        "Geolocalização e mapas",
+        "Pagamentos, e-mail e relatórios"
+      ]
+    },
+    "la-galeria": {
+      "tag": "Marketplace de arte e música",
+      "short": "Marketplace para vender obras e música com contratos, licenças e pagamentos protegidos.",
+      "description": "A La Galería é um marketplace de obras de arte e música. Permite publicar obras, definir licenças, assinar contratos e cobrar com pagamentos em custódia (escrow) que são libertados de forma segura. Inclui perfis com reputação, chat, painel de administração, autenticação com 2FA para administradores e auditoria de movimentos.",
+      "idealFor": "Artistas, selos e coletivos que querem comercializar arte e música com regras claras e pagamentos seguros.",
+      "includes": [
+        "Catálogo de arte e música",
+        "Contratos e licenças",
+        "Pagamentos em custódia (escrow)",
+        "Reputação e avaliações",
+        "Painel de administração com 2FA"
+      ]
+    },
+    "omni-scholl": {
+      "tag": "Formação por unidade",
+      "short": "Plataforma de cursos online em espanhol, pronta para capacitar equipas ou comunidades.",
+      "description": "O Omni-Scholl é uma plataforma de formação baseada em Moodle, em espanhol e pronta a usar na sua rede local. Inclui certificados, funções (instrutor/estudante), cursos de exemplo, questionários e um fluxo de pagamento confirmado. É uma base sólida para programas de formação internos ou institucionais, sem depender da nuvem.",
+      "idealFor": "Instituições e empresas que precisam de capacitar pessoas com uma plataforma própria.",
+      "includes": [
+        "Moodle em espanhol",
+        "Certificados e avaliações",
+        "Funções de instrutor e aluno",
+        "Curso demo pronto",
+        "Implementação local com HTTPS opcional"
+      ]
+    },
+    "la-secretaria": {
+      "tag": "Transcrição e atas",
+      "short": "Converte reuniões e áudios em texto, resumos e compromissos, sem sair para a nuvem.",
+      "description": "A La Secretaria é um sistema local que transforma reuniões e áudios em texto, resumos e listas de compromissos. A transcrição e o resumo executam-se na máquina ou rede privada do cliente: nada é enviado para serviços na nuvem. Inclui controlo de acesso por funções, multi-organização e quota por licença.",
+      "idealFor": "Equipas que querem atas e resumos de reuniões mantendo a informação privada.",
+      "includes": [
+        "Transcrição local de áudio",
+        "Resumos e compromissos",
+        "Sem envio para a nuvem",
+        "Controlo de acesso e funções",
+        "Multi-organização"
+      ]
+    },
+    "omni-conf": {
+      "tag": "Conferências por unidade",
+      "short": "Sala de reuniões privada na sua rede para falar, partilhar ecrã e gerar atas.",
+      "description": "O Omni-Conf é uma plataforma de videoconferência privada para a sua rede. Permite ligar, falar, partilhar ecrã e gerar legendas e atas. Usa WebRTC com sinalização própria e pode apoiar-se em STUN/TURN conforme a rede. Tudo fica dentro da infraestrutura do cliente, sem depender de serviços externos.",
+      "idealFor": "Organizações que precisam de reuniões virtuais privadas sem usar plataformas públicas.",
+      "includes": [
+        "Videoconferência em rede local",
+        "Partilha de ecrã e presença",
+        "Legendas e atas",
+        "Sinalização própria (WebRTC)",
+        "Sem dependência da nuvem"
+      ]
+    }
+  },
+  "servicesList": [
+    {
+      "name": "Formação",
+      "description": "Formação e transferência de conhecimento adaptada à equipa.",
+      "price": "40 USD",
+      "unit": "por pessoa"
+    },
+    {
+      "name": "Desenvolvimento seguro",
+      "description": "Segurança incorporada desde o desenho e durante todo o ciclo de vida.",
+      "price": "13 USD/hora",
+      "unit": "consulta personalizada"
+    },
+    {
+      "name": "Soluções chave na mão",
+      "description": "Desenho e entrega integral de uma solução pronta a operar.",
+      "price": "13 USD/hora",
+      "unit": "consulta personalizada"
+    },
+    {
+      "name": "Documentar políticas, procedimentos e PSI",
+      "description": "Elaboração e revisão de políticas e do plano de segurança da informação.",
+      "price": "300 USD",
+      "unit": "por unidade"
+    },
+    {
+      "name": "Dossier de acreditação",
+      "description": "Preparação e organização de evidências para processos de acreditação.",
+      "price": "500 USD",
+      "unit": "por app"
+    },
+    {
+      "name": "Análise de código",
+      "description": "Revisão de código para detetar problemas de segurança e qualidade.",
+      "price": "50 USD",
+      "unit": "por app"
+    },
+    {
+      "name": "Colaboração em cibersegurança",
+      "description": "Apoio especializado pontual ou contínuo integrado na sua equipa.",
+      "price": "20 USD",
+      "unit": "por dia"
+    },
+    {
+      "name": "QA e desempenho CI/CD",
+      "description": "Testes de qualidade e desempenho automatizados nos seus pipelines.",
+      "price": "600 USD",
+      "unit": "por mês (500 testes)"
+    },
+    {
+      "name": "Análise de infraestrutura",
+      "description": "Avaliação do estado da infraestrutura para identificar riscos e melhorias.",
+      "price": "130 / 120 / 110 USD",
+      "unit": "1 nó / 1–10 / >11"
+    },
+    {
+      "name": "Auditoria de segurança",
+      "description": "Revisão estruturada da postura de segurança face a controlos acordados.",
+      "price": "130 / 120 / 110 USD",
+      "unit": "por escala"
+    },
+    {
+      "name": "Acompanhamento em I&D",
+      "description": "Apoio especializado em iniciativas de investigação e desenvolvimento.",
+      "price": "130 / 120 / 110 USD",
+      "unit": "por escala"
+    },
+    {
+      "name": "Hacking ético",
+      "description": "Testes de segurança autorizados que simulam ataques controlados.",
+      "price": "130 / 120 / 110 USD",
+      "unit": "por escala"
+    },
+    {
+      "name": "Análise de traços",
+      "description": "Exame de logs e evidências técnicas para reconstruir eventos.",
+      "price": "30 / 25 / 20 USD",
+      "unit": "por escala"
+    },
+    {
+      "name": "Análise de incidentes, forense e investigação",
+      "description": "Apoio para identificar e compreender incidentes com enfoque em evidência.",
+      "price": "400 / 700 / 1.200 USD",
+      "unit": "semana / quinzena / mês"
+    },
+    {
+      "name": "Parecer de segurança",
+      "description": "Avaliação técnica independente com conclusões e nível de risco.",
+      "price": "Consulta personalizada",
+      "unit": "conforme âmbito"
+    },
+    {
+      "name": "Assessoria para investimentos",
+      "description": "Acompanhamento para avaliar e concretizar projetos de investimento.",
+      "price": "Consulta personalizada",
+      "unit": "conforme âmbito"
+    }
+  ],
+  "newsList": [
+    {
+      "slug": "omni-parque-cientifico",
+      "title": "A OMNI fortalece o seu trabalho a partir do Parque Científico e Tecnológico de Havana",
+      "date": "2026-05-10",
+      "excerpt": "A OMNI continua a desenvolver soluções de cibersegurança e IA local orientadas para a soberania tecnológica e a eficiência das organizações.",
+      "tag": "Institucional"
+    },
+    {
+      "slug": "ia-local-soberania",
+      "title": "IA local: proteger sem tirar os dados da sua infraestrutura",
+      "date": "2026-05-02",
+      "excerpt": "As soluções OMNI incorporam modelos e análise dentro da rede do cliente, reduzindo a exposição e aumentando o controlo.",
+      "tag": "Tecnologia"
+    },
+    {
+      "slug": "soporte-nivel-3",
+      "title": "Suporte nível 3 e acompanhamento: para além da implementação",
+      "date": "2026-04-20",
+      "excerpt": "Cada sistema OMNI é entregue licenciado, com suporte e possibilidade de adaptação às necessidades reais de cada organização.",
+      "tag": "Serviços"
+    },
+    {
+      "slug": "encuentro-innovacion",
+      "title": "A OMNI participa no encontro de inovação do Parque Tecnológico",
+      "date": "2026-04-08",
+      "excerpt": "A equipa apresentou casos de uso de IA local aplicados à proteção de infraestruturas críticas e à gestão documental.",
+      "tag": "Institucional",
+      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "slug": "auditoria-encadenada",
+      "title": "Novos módulos de auditoria com registo encadeado",
+      "date": "2026-03-22",
+      "excerpt": "As consolas OMNI incorporam rastreabilidade verificável de cada ação, pensada para processos de acreditação e controlo interno.",
+      "tag": "Produto",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "slug": "formacion-equipos",
+      "title": "Formação em cibersegurança para equipas não técnicas",
+      "date": "2026-03-05",
+      "excerpt": "Um programa breve e prático para que qualquer pessoa da organização reconheça riscos e atue com critério.",
+      "tag": "Formação",
+      "image": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80"
+    }
+  ],
+  "promosList": [
+    {
+      "id": "promo-licencia-anual",
+      "title": "Licença anual com 2 meses de vantagem",
+      "type": "licencia-especial",
+      "typeLabel": "Licença especial",
+      "value": "2 meses incluídos",
+      "description": "Ao contratar a licença anual de qualquer produto, o suporte do período fica coberto com condição especial. Definido pelo cliente conforme a campanha.",
+      "appliesTo": "Todos os produtos com licença anual",
+      "conditions": "Aplicam-se condições comerciais conforme produto e âmbito. Promoção definida pela OMNI."
+    },
+    {
+      "id": "promo-pyme-shield",
+      "title": "Pacote Escudo PME",
+      "type": "bundle",
+      "typeLabel": "Bundle",
+      "value": "Pacote especial",
+      "description": "Combinação sugerida para pequenas e médias empresas: Omni-WebProtections + Omni-ClearMail + Omni-Sentinel. Desconto definido pelo cliente.",
+      "appliesTo": "WebProtections, ClearMail, Sentinel",
+      "conditions": "Sujeito a avaliação de infraestrutura e âmbito. Preço final por orçamento."
+    },
+    {
+      "id": "promo-despliegue",
+      "title": "Desconto na implementação inicial",
+      "type": "descuento",
+      "typeLabel": "Desconto",
+      "value": "% definido pelo cliente",
+      "description": "Desconto especial sobre a implementação inicial para novos clientes ou projetos com vários produtos.",
+      "appliesTo": "Implementação (pagamento único)",
+      "conditions": "Não acumulável com outras promoções salvo aprovação comercial."
+    },
+    {
+      "id": "promo-soporte-anual",
+      "title": "Primeiro ano de suporte incluído",
+      "type": "licencia-especial",
+      "typeLabel": "Licença especial",
+      "value": "12 meses de suporte",
+      "description": "Ao contratar a implementação de duas ou mais soluções, o primeiro ano de suporte nível 3 fica incluído na licença.",
+      "appliesTo": "Projetos com dois ou mais produtos implementados",
+      "conditions": "Válido durante o primeiro ano após a implementação. Renovação segundo a tarifa em vigor."
+    },
+    {
+      "id": "promo-sociedad-digital",
+      "title": "Pack Sociedade Digital",
+      "type": "bundle",
+      "typeLabel": "Bundle",
+      "value": "3 soluções",
+      "description": "Combinação para instituições educativas e culturais: La Secretaría + La Galería + Omni-Scholl, com acompanhamento de arranque.",
+      "appliesTo": "La Secretaría, La Galería, Omni-Scholl",
+      "conditions": "Sujeito a avaliação de âmbito e número de utilizadores. Condições definidas pela OMNI."
+    },
+    {
+      "id": "promo-migracion",
+      "title": "Migração assistida sem custo",
+      "type": "descuento",
+      "typeLabel": "Desconto",
+      "value": "Migração incluída",
+      "description": "Acompanhamos a migração da sua solução atual para o ecossistema OMNI, sem custo adicional de arranque.",
+      "appliesTo": "Clientes que substituem uma solução existente",
+      "conditions": "Inclui planeamento e acompanhamento. Não inclui licenças nem hardware."
+    }
+  ]
+}
