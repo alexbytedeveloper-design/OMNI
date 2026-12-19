@@ -11,9 +11,9 @@ export const metadata: Metadata = {
   description:
     "OMNI es una empresa cubana del Parque Científico Tecnológico de La Habana. Soluciones de ciberseguridad e IA local incorporadas dentro de la infraestructura de cada organización.",
   icons: {
-    icon: "/brand/omni-mark-dark.svg",
-    shortcut: "/brand/omni-mark-dark.svg",
-    apple: "/brand/omni-mark-dark.svg",
+    icon: "/brand/omni-icon.png",
+    shortcut: "/brand/omni-icon.png",
+    apple: "/brand/omni-icon.png",
   },
 };
 

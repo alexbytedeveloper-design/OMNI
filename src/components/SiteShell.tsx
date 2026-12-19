@@ -31,14 +31,11 @@ const navItems = [
   { to: "/faq", key: "nav.faq" },
 ];
 
-function Brand({ compact = false }: { compact?: boolean }) {
+function Brand() {
   return (
     <span className="brand">
-      <Img decoding="async" className="brand-mark" src="/brand/omni-mark-light.svg" alt="" width={42} height={42} />
-      <span className="brand-word">
-        <span className="brand-name">OMNI</span>
-        {!compact && <span className="brand-tag">Cybersecurity / Local AI</span>}
-      </span>
+      <Img decoding="async" className="brand-logo" src="/brand/omni-logo-on-dark.png" alt="" width={576} height={166} />
+      <span className="brand-tag">Cybersecurity / Local AI</span>
     </span>
   );
 }
@@ -132,11 +129,16 @@ function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void })
       >
         <div className="modal-head">
           <div className="modal-head-brand">
-            <Img loading="lazy" decoding="async" src="/brand/omni-mark-dark.svg" alt="" width={38} height={38} />
-            <div>
-              <div className="modal-title">OMNI</div>
-              <div className="modal-sub">{t("nav.catalog")}</div>
-            </div>
+            <Img
+              loading="lazy"
+              decoding="async"
+              className="modal-brand-logo"
+              src="/brand/omni-logo-on-light.png"
+              alt="OMNI"
+              width={576}
+              height={166}
+            />
+            <div className="modal-sub">{t("nav.catalog")}</div>
           </div>
           <button type="button" className="modal-close" onClick={onClose} aria-label={t("nav.close")}>
             <IconClose size={20} />
@@ -229,11 +231,14 @@ function MobileMenu({ open, onClose, path }: { open: boolean; onClose: () => voi
       >
         <div className="modal-head">
           <div className="modal-head-brand">
-            <Img src="/brand/omni-mark-dark.svg" alt="" width={36} height={36} />
-            <div>
-              <div className="modal-title">OMNI</div>
-              <div className="modal-sub">{t("nav.navigation")}</div>
-            </div>
+            <Img
+              className="modal-brand-logo"
+              src="/brand/omni-logo-on-light.png"
+              alt="OMNI"
+              width={576}
+              height={166}
+            />
+            <div className="modal-sub">{t("nav.navigation")}</div>
           </div>
           <button type="button" className="modal-close" onClick={onClose} aria-label={t("nav.close")}>
             <IconClose size={20} />
@@ -280,8 +285,15 @@ function Footer() {
         <div className="footer-grid">
           <div>
             <div className="footer-brand">
-              <Img loading="lazy" decoding="async" src="/brand/omni-mark-light.svg" alt="" width={38} height={38} />
-              <span className="footer-brand-name">OMNI</span>
+              <Img
+                loading="lazy"
+                decoding="async"
+                className="footer-brand-logo"
+                src="/brand/omni-logo-on-light.png"
+                alt="OMNI"
+                width={576}
+                height={166}
+              />
             </div>
             <div className="footer-tagline">{t("brand.slogan")}</div>
             <p className="footer-text">{t("brand.footerText")}</p>
