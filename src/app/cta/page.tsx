@@ -1,4 +1,5 @@
 ﻿"use client";
+import Img from "../../components/Img";
 import { useMemo, useState } from "react";
 import { IconMail, IconPin, IconCheck, IconShieldCheck } from "../../components/Icons";
 import { useI18n } from "../../i18n/I18nProvider";
@@ -36,10 +37,11 @@ export default function Page() {
     <div>
       <section className="page-hero">
         <div className="page-hero-media">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1800&q=80"
             alt=""
-          />
+            sizes="100vw"
+            loading="eager" fetchPriority="high" decoding="async" />
         </div>
         <div className="wrap page-hero-inner">
           <h1 className="page-hero-title">

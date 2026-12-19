@@ -1,4 +1,5 @@
 ﻿"use client";
+import Img from "./Img";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { fields, fieldById, productsByField, priceAnchor, services } from "../data/catalog";
@@ -28,11 +29,12 @@ function Carousel({ images }: { images: { src: string; caption: string }[] }) {
   return (
     <div className="detail-media">
       {images.map((img, idx) => (
-        <img
+        <Img decoding="async"
           key={idx}
           src={img.src}
           alt={img.caption}
           loading={idx === 0 ? "eager" : "lazy"}
+          sizes="(max-width: 980px) 100vw, 480px"
           style={{ display: idx === i ? "block" : "none" }}
         />
       ))}
@@ -241,7 +243,7 @@ export default function ServicesView() {
                 return (
                   <button type="button" key={f.id} className="field-card" onClick={() => selectField(f.id)} aria-label={`${t("services.seeServices")}: ${local.name ?? f.name}`}>
                     <div className="field-media">
-                      <img src={f.image} alt={local.name ?? f.name} loading="lazy" />
+                      <Img decoding="async" src={f.image} alt={local.name ?? f.name} loading="lazy" sizes="(max-width: 700px) 100vw, (max-width: 1120px) 50vw, 25vw" />
                       <span className="field-icon"><FieldIcon name={f.icon} size={22} /></span>
                     </div>
                     <div className="field-body">
@@ -266,7 +268,7 @@ export default function ServicesView() {
               <div className="field-focus">
                 <article className="card field-focus-card card--static">
                   <div className="field-focus-media">
-                    <img src={activeDef.image} alt={(d as any).fields?.[activeField]?.name ?? activeDef.name} />
+                    <Img loading="lazy" decoding="async" src={activeDef.image} alt={(d as any).fields?.[activeField]?.name ?? activeDef.name} sizes="(max-width: 700px) 100vw, 240px" />
                   </div>
                   <div className="field-focus-body">
                     <span className="field-mini-meta">{t("services.selectedField")}</span>
@@ -305,7 +307,7 @@ export default function ServicesView() {
                   return (
                     <article className="card product-card" key={p.slug}>
                       <div className="product-media">
-                        <img src={p.image} alt={p.name} loading="lazy" />
+                        <Img decoding="async" src={p.image} alt={p.name} loading="lazy" sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, 33vw" />
                         <span className="product-tag">{local.tag ?? p.tag}</span>
                       </div>
                       <div className="product-body">

@@ -1,4 +1,5 @@
 ﻿"use client";
+import Img from "../../components/Img";
 import { Suspense } from "react";
 import ServicesView from "../../components/ServicesView";
 import { useI18n } from "../../i18n/I18nProvider";
@@ -20,10 +21,11 @@ export default function Page() {
     <>
       <section className="page-hero">
         <div className="page-hero-media">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=80"
             alt={t("services.heroImageAlt")}
-          />
+            sizes="100vw"
+            loading="eager" fetchPriority="high" decoding="async" />
         </div>
         <div className="wrap page-hero-inner">
           <h1 className="page-hero-title">

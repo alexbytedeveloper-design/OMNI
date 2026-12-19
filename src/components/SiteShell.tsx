@@ -1,4 +1,5 @@
 ﻿"use client";
+import Img from "./Img";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -6,6 +7,7 @@ import { fields, priceAnchor, productsByField } from "../data/catalog";
 import {
   IconClose,
   IconGrid,
+  IconMenu,
   IconChevronDown,
   IconArrowLeft,
   IconLock,
@@ -32,7 +34,7 @@ const navItems = [
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <span className="brand">
-      <img className="brand-mark" src="/brand/omni-mark-light.svg" alt="" width={42} height={42} />
+      <Img decoding="async" className="brand-mark" src="/brand/omni-mark-light.svg" alt="" width={42} height={42} />
       <span className="brand-word">
         <span className="brand-name">OMNI</span>
         {!compact && <span className="brand-tag">Cybersecurity / Local AI</span>}
@@ -130,7 +132,7 @@ function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void })
       >
         <div className="modal-head">
           <div className="modal-head-brand">
-            <img src="/brand/omni-mark-dark.svg" alt="" width={38} height={38} />
+            <Img loading="lazy" decoding="async" src="/brand/omni-mark-dark.svg" alt="" width={38} height={38} />
             <div>
               <div className="modal-title">OMNI</div>
               <div className="modal-sub">{t("nav.catalog")}</div>
@@ -194,6 +196,82 @@ function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void })
   );
 }
 
+
+function MobileMenu({ open, onClose, path }: { open: boolean; onClose: () => void; path: string }) {
+  const { t } = useI18n();
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    panelRef.current?.focus();
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div className="modal-shell">
+      <div className="modal-backdrop" onClick={onClose} />
+      <div
+        className="modal-panel mobile-menu-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("nav.navigation")}
+        tabIndex={-1}
+        ref={panelRef}
+      >
+        <div className="modal-head">
+          <div className="modal-head-brand">
+            <Img src="/brand/omni-mark-dark.svg" alt="" width={36} height={36} />
+            <div>
+              <div className="modal-title">OMNI</div>
+              <div className="modal-sub">{t("nav.navigation")}</div>
+            </div>
+          </div>
+          <button type="button" className="modal-close" onClick={onClose} aria-label={t("nav.close")}>
+            <IconClose size={20} />
+          </button>
+        </div>
+        <div className="modal-body">
+          <nav className="mobile-nav" aria-label={t("nav.navigation")}>
+            {navItems.map((item) => (
+              <Link
+                key={item.to}
+                href={item.to}
+                onClick={onClose}
+                className={`mobile-nav-link ${path === item.to ? "is-active" : ""}`}
+                aria-current={path === item.to ? "page" : undefined}
+              >
+                {t(item.key)}
+              </Link>
+            ))}
+            <Link href="/login" onClick={onClose} className="mobile-nav-link mobile-nav-link--accent">
+              {t("nav.login")}
+            </Link>
+          </nav>
+          <div className="catalog-contact" style={{ marginTop: 20 }}>
+            <div className="catalog-contact-item">
+              <IconPin size={15} />
+              <span>{t("brand.park")} — {t("brand.location")}</span>
+            </div>
+            <div className="catalog-contact-item">
+              <IconMail size={15} />
+              <span>contacto@omni.cu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Footer() {
   const { t, d } = useI18n();
   return (
@@ -202,7 +280,7 @@ function Footer() {
         <div className="footer-grid">
           <div>
             <div className="footer-brand">
-              <img src="/brand/omni-mark-light.svg" alt="" width={38} height={38} />
+              <Img loading="lazy" decoding="async" src="/brand/omni-mark-light.svg" alt="" width={38} height={38} />
               <span className="footer-brand-name">OMNI</span>
             </div>
             <div className="footer-tagline">{t("brand.slogan")}</div>
@@ -271,9 +349,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   const [catalogOpen, setCatalogOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     setCatalogOpen(false);
+    setMenuOpen(false);
   }, [path]);
 
   return (
@@ -313,6 +393,14 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="header-actions">
             <button
               type="button"
+              className="icon-btn menu-btn"
+              onClick={() => setMenuOpen(true)}
+              aria-label={t("nav.navigation")}
+            >
+              <IconMenu size={18} />
+            </button>
+            <button
+              type="button"
               className="icon-btn"
               onClick={() => setCatalogOpen(true)}
               aria-label={t("nav.catalog")}
@@ -333,6 +421,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
       <Footer />
       <CatalogModal open={catalogOpen} onClose={() => setCatalogOpen(false)} />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} path={path} />
       <BackToTop />
     </div>
   );

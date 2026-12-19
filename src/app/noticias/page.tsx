@@ -1,19 +1,25 @@
 ﻿"use client";
+import Img from "../../components/Img";
 import { useI18n } from "../../i18n/I18nProvider";
+import { news as newsCatalog } from "../../data/catalog";
 import Reveal from "../../components/Reveal";
 
 export default function Page() {
   const { t, d } = useI18n();
-  const news = (d as any).newsList ?? [];
+  const news = ((d as any).newsList ?? []).map((n: any) => ({
+    ...n,
+    image: n.image ?? newsCatalog.find((c) => c.slug === n.slug)?.image,
+  }));
 
   return (
     <div>
       <section className="page-hero">
         <div className="page-hero-media">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1800&q=80"
             alt=""
-          />
+            sizes="100vw"
+            loading="eager" fetchPriority="high" decoding="async" />
         </div>
         <div className="wrap page-hero-inner">
           <h1 className="page-hero-title">
@@ -31,7 +37,7 @@ export default function Page() {
               <Reveal key={n.slug} delay={((i % 3) + 1) as 1 | 2 | 3}>
                 <article className="card news-card">
                   <div className="news-media">
-                    <img src={n.image} alt="" loading="lazy" />
+                    <Img decoding="async" src={n.image} alt="" loading="lazy" sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, 33vw" />
                   </div>
                   <div className="news-body">
                     <span className="meta">

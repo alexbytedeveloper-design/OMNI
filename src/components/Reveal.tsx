@@ -9,30 +9,42 @@ type Props = {
 };
 
 /**
- * Fades and lifts its children into view the first time they intersect the viewport.
- * Respects `prefers-reduced-motion` through the CSS in globals.css.
+ * Progressive enhancement: content is always visible by default (SSR / no-JS).
+ * If the element starts below the fold, it is hidden and faded in on first
+ * intersection. Respects `prefers-reduced-motion`.
  */
 export default function Reveal({ children, className = "", delay = 0, as = "div" }: Props) {
   const ref = useRef<HTMLElement | null>(null);
-  const [shown, setShown] = useState(false);
+  // idle = visible (default) · pending = hidden waiting · shown = animated in
+  const [state, setState] = useState<"idle" | "pending" | "shown">("idle");
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return;
-    }
+
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce || typeof IntersectionObserver === "undefined") return;
+
+    // Already in (or near) the viewport on mount: keep it visible, no animation.
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) return;
+
+    setState("pending");
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setShown(true);
+            setState("shown");
             io.disconnect();
           }
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
     );
     io.observe(node);
     return () => io.disconnect();
@@ -42,8 +54,10 @@ export default function Reveal({ children, className = "", delay = 0, as = "div"
   return (
     <Tag
       ref={ref as any}
-      className={`reveal ${shown ? "is-in" : ""} ${className}`.trim()}
-      data-delay={delay ? String(delay) : undefined}
+      className={`reveal ${state === "pending" ? "is-pending" : ""} ${
+        state === "shown" ? "is-shown" : ""
+      } ${className}`.trim()}
+      style={delay ? ({ ["--reveal-delay" as any]: `${delay * 70}ms` } as React.CSSProperties) : undefined}
     >
       {children}
     </Tag>

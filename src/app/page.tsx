@@ -1,6 +1,7 @@
 ﻿"use client";
+import Img from "../components/Img";
 import Link from "next/link";
-import { products, fields, productsByField, priceAnchor } from "../data/catalog";
+import { products, fields, productsByField, priceAnchor, news as newsCatalog } from "../data/catalog";
 import {
   FieldIcon,
   IconArrowRight,
@@ -25,7 +26,10 @@ export default function Page() {
     .filter((p): p is NonNullable<typeof p> => !!p);
 
   const local = (p: (typeof products)[number]) => (d as any).products?.[p.slug] ?? {};
-  const news = (d as any).newsList ?? [];
+  const news = ((d as any).newsList ?? []).map((n: any) => ({
+    ...n,
+    image: n.image ?? newsCatalog.find((c) => c.slug === n.slug)?.image,
+  }));
   const promos = (d as any).promosList ?? [];
   const promo = promos[0];
   const principles = (d as any).principles ?? [];
@@ -36,9 +40,10 @@ export default function Page() {
       {/* ================= HERO (fondo imagen + overlay) ================= */}
       <section className="home-hero" aria-label={t("brand.slogan")}>
         <div className="home-hero-bg">
-          <img
-            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=85"
+          <Img decoding="async"
+            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=70"
             alt=""
+            sizes="100vw"
             fetchPriority="high"
           />
           <div className="home-hero-overlay" />
@@ -148,7 +153,7 @@ export default function Page() {
                 <Reveal key={f.id} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
                   <Link href={`/servicios?campo=${f.id}`} className="field-card">
                     <div className="field-media">
-                      <img src={f.image} alt="" loading="lazy" />
+                      <Img decoding="async" src={f.image} alt="" loading="lazy" sizes="(max-width: 700px) 100vw, (max-width: 1120px) 50vw, 25vw" />
                       <span className="field-icon"><FieldIcon name={f.icon} size={22} /></span>
                     </div>
                     <div className="field-body">
@@ -176,7 +181,7 @@ export default function Page() {
           <div className="how-grid">
             <Reveal>
               <div className="how-media">
-                <img
+                <Img decoding="async"
                   src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80"
                   alt=""
                   loading="lazy"
@@ -248,7 +253,7 @@ export default function Page() {
                 <Reveal key={p.slug} delay={((i % 3) + 1) as 1 | 2 | 3}>
                   <article className="card featured-card">
                     <div className="featured-media">
-                      <img src={p.image} alt={p.name} loading="lazy" />
+                      <Img decoding="async" src={p.image} alt={p.name} loading="lazy" sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, 33vw" />
                     </div>
                     <div className="featured-body">
                       <h3 className="featured-name">{p.name}</h3>
@@ -356,7 +361,7 @@ export default function Page() {
               <Reveal key={n.slug} delay={(i + 1) as 1 | 2}>
                 <article className="card news-card">
                   <div className="news-media">
-                    <img src={n.image} alt="" loading="lazy" />
+                    <Img decoding="async" src={n.image} alt="" loading="lazy" sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, 33vw" />
                   </div>
                   <div className="news-body">
                     <span className="meta">{n.tag}</span>

@@ -1,4 +1,5 @@
 ﻿"use client";
+import Img from "../../components/Img";
 import Link from "next/link";
 import {
   IconCheck,
@@ -21,10 +22,11 @@ export default function Page() {
       {/* ================= HERO ================= */}
       <section className="page-hero">
         <div className="page-hero-media">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80"
             alt=""
-          />
+            sizes="100vw"
+            loading="eager" fetchPriority="high" decoding="async" />
         </div>
         <div className="wrap page-hero-inner">
           <h1 className="page-hero-title">
@@ -41,20 +43,23 @@ export default function Page() {
         <div className="wrap about-split">
           <Reveal>
             <div className="about-collage">
-              <img
+              <Img decoding="async"
                 className="collage-main"
+                sizes="(max-width: 980px) 100vw, 560px"
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
                 alt=""
                 loading="lazy"
               />
-              <img
+              <Img decoding="async"
                 className="collage-small"
+                sizes="(max-width: 980px) 50vw, 280px"
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80"
                 alt=""
                 loading="lazy"
               />
-              <img
+              <Img decoding="async"
                 className="collage-small"
+                sizes="(max-width: 980px) 50vw, 280px"
                 src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
                 alt=""
                 loading="lazy"
@@ -124,7 +129,7 @@ export default function Page() {
       </section>
 
       {/* ================= RESPALDO ================= */}
-      <section className="band band--paper">
+      <section className="band band--light">
         <div className="wrap">
           <div className="section-head">
             <h2 className="h2">{t("about.partnersTitle")}</h2>
@@ -152,7 +157,7 @@ export default function Page() {
             </Reveal>
           </div>
 
-          <div className="page-hero-stats" style={{ marginTop: 30 }}>
+          <div className="home-actions" style={{ marginTop: 30 }}>
             <Link href="/servicios" className="btn btn--primary">
               {t("home.ctaPrimary")}
             </Link>

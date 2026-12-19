@@ -1,4 +1,5 @@
 "use client";
+import Img from "../../components/Img";
 import { useState } from "react";
 import Link from "next/link";
 import { IconChevronDown } from "../../components/Icons";
@@ -16,10 +17,11 @@ export default function Page() {
     <div>
       <section className="page-hero">
         <div className="page-hero-media">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1800&q=80"
             alt=""
-          />
+            sizes="100vw"
+            loading="eager" fetchPriority="high" decoding="async" />
         </div>
         <div className="wrap page-hero-inner">
           <h1 className="page-hero-title">

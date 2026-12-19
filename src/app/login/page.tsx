@@ -1,4 +1,5 @@
 ﻿"use client";
+import Img from "../../components/Img";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -156,9 +157,11 @@ export default function Page() {
             <p className="lead" style={{ marginBottom: 28 }}>{t("login.lead")}</p>
 
             <div className="auth-visual" style={{ minHeight: 320 }}>
-              <img
+              <Img
                 src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
                 alt=""
+                loading="eager"
+                decoding="async"
               />
               <div className="auth-visual-overlay" style={{ minHeight: 320 }}>
                 <div className="auth-visual-title">{t("login.visualTitle")}</div>
