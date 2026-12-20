@@ -5,7 +5,7 @@ import PageClient from "./page-client";
 
 const title = "Promociones | Licencias especiales y descuentos | OMNI";
 const description =
-  "Promociones OMNI vigentes: licencias anuales especiales, bundles y descuentos en despliegue para soluciones de ciberseguridad e IA local.";
+  "Promociones OMNI vigentes: licencias anuales especiales, bundles y descuentos en ciberseguridad asegurada, IA local y auditoría de seguridad.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -15,6 +15,8 @@ export const metadata: Metadata = pageMetadata({
     "promociones OMNI",
     "licencia anual OMNI",
     "descuentos ciberseguridad",
+    "ciberseguridad asegurada",
+    "auditoría de seguridad La Habana",
     "bundles OMNI",
     "ofertas IA local",
     "licencias especiales",

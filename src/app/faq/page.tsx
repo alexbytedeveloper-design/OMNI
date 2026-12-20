@@ -5,7 +5,7 @@ import PageClient from "./page-client";
 
 const title = "Preguntas frecuentes sobre OMNI, IA local y ciberseguridad";
 const description =
-  "Resolvemos las dudas más frecuentes sobre OMNI: IA local, soporte nivel 3, licenciamiento, instalación on-premise, precios y proyectos fuera de Cuba.";
+  "Resolvemos dudas sobre OMNI: ciberseguridad asegurada, auditoría de seguridad en La Habana, IA local, soporte nivel 3, licencias y precios.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -14,6 +14,8 @@ export const metadata: Metadata = pageMetadata({
   keywords: [
     "FAQ OMNI",
     "preguntas frecuentes OMNI",
+    "ciberseguridad asegurada",
+    "auditoría de seguridad La Habana",
     "IA local",
     "soporte nivel 3",
     "licencias OMNI",

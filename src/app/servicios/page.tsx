@@ -3,9 +3,9 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbNode, jsonLdGraph, offerCatalogNode, pageMetadata, webPageNode } from "../../lib/seo";
 import PageClient from "./page-client";
 
-const title = "Servicios de ciberseguridad e IA local en Cuba | OMNI";
+const title = "Servicios de ciberseguridad en Cuba e IA local | OMNI";
 const description =
-  "Catálogo OMNI con 19 soluciones de ciberseguridad, IA local, gestión empresarial, sociedad y arte. Precios orientativos en USD y soporte nivel 3.";
+  "Catálogo OMNI con 19 soluciones de ciberseguridad asegurada, IA local, auditoría de seguridad en La Habana, SOC, backup y soporte nivel 3.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -13,6 +13,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/servicios",
   keywords: [
     "servicios de ciberseguridad Cuba",
+    "ciberseguridad asegurada",
+    "auditoría de seguridad La Habana",
     "IA local",
     "inteligencia artificial on-premise",
     "Omni-SocIA",

@@ -3,9 +3,9 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbNode, jsonLdGraph, newsListNode, pageMetadata, webPageNode } from "../../lib/seo";
 import PageClient from "./page-client";
 
-const title = "Noticias | Ciberseguridad, IA local y soberanía | OMNI";
+const title = "Noticias | Ciberseguridad asegurada, IA local y soberanía | OMNI";
 const description =
-  "Novedades de OMNI sobre ciberseguridad, inteligencia artificial local, soberanía tecnológica y soluciones on-premise desde La Habana, Cuba.";
+  "Novedades de OMNI sobre ciberseguridad asegurada, inteligencia artificial local, soberanía tecnológica y auditoría de seguridad en La Habana, Cuba.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -14,6 +14,8 @@ export const metadata: Metadata = pageMetadata({
   keywords: [
     "noticias OMNI",
     "ciberseguridad Cuba",
+    "ciberseguridad asegurada",
+    "auditoría de seguridad La Habana",
     "IA local",
     "soberanía tecnológica",
     "inteligencia artificial",

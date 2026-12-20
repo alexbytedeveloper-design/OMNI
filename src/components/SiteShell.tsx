@@ -1,47 +1,39 @@
 ﻿"use client";
+import dynamic from "next/dynamic";
 import Img from "./Img";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { fields, priceAnchor, productsByField, type FieldId } from "../data/catalog";
+import { fields } from "../data/catalog";
 import {
-  IconClose,
   IconGrid,
   IconMenu,
   IconChevronDown,
-  IconChevronRight,
   IconArrowLeft,
   IconLock,
   IconGlobe,
   IconMail,
   IconPin,
-  FieldIcon,
 } from "./Icons";
 import { prefetchLocales, useI18n } from "../i18n/I18nProvider";
 import { LANGS, LANG_LABELS, LANG_NAMES, type Lang } from "../i18n/config";
 import BackToTop from "./BackToTop";
-import { useModal } from "../hooks/useModal";
+import { navItems } from "./nav";
 
-const navItems = [
-  { to: "/", key: "nav.home" },
-  { to: "/nosotros", key: "nav.about" },
-  { to: "/servicios", key: "nav.services" },
-  { to: "/cta", key: "nav.cta" },
-  { to: "/noticias", key: "nav.news" },
-  { to: "/promociones", key: "nav.promos" },
-  { to: "/faq", key: "nav.faq" },
-];
+// Heavy overlays are split into their own chunks and loaded on first interaction.
+const CatalogModal = dynamic(() => import("./CatalogModal"), { ssr: false });
+const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
 
-function Brand() {
+const Brand = memo(function Brand() {
   return (
     <span className="brand">
       <Img decoding="async" className="brand-logo" src="/brand/omni-logo-on-dark.svg" alt="" width={770} height={222} />
       <span className="brand-tag">Cybersecurity / Local AI</span>
     </span>
   );
-}
+});
 
-function LangSwitcher() {
+const LangSwitcher = memo(function LangSwitcher() {
   const { lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -107,207 +99,9 @@ function LangSwitcher() {
       )}
     </div>
   );
-}
+});
 
-function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { t, d } = useI18n();
-  const [active, setActive] = useState<FieldId>("ciberseguridad");
-  const panelRef = useModal(open, onClose);
-  const bodyRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (open) setActive("ciberseguridad");
-  }, [open]);
-
-  useEffect(() => {
-    if (open && bodyRef.current) bodyRef.current.scrollTop = 0;
-  }, [open, active]);
-
-  if (!open) return null;
-
-  return (
-    <div className="modal-shell" aria-hidden={!open}>
-      <div className="modal-backdrop" onClick={onClose} />
-      <div
-        className="modal-panel modal-panel--catalog"
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("nav.catalog")}
-        tabIndex={-1}
-        ref={panelRef}
-      >
-        <div className="modal-head">
-          <div className="modal-head-brand">
-            <Img
-              loading="lazy"
-              decoding="async"
-              className="modal-brand-logo"
-              src="/brand/omni-logo-on-light.svg"
-              alt="OMNI"
-              width={770}
-              height={222}
-            />
-            <div className="modal-sub">{t("nav.catalog")}</div>
-          </div>
-          <button type="button" className="modal-close" onClick={onClose} aria-label={t("nav.close")}>
-            <IconClose size={20} />
-          </button>
-        </div>
-
-        <div className="catalog-tabs" role="group" aria-label={t("nav.catalog")}>
-          {fields.map((f) => {
-            const count = productsByField(f.id).length;
-            const isActive = active === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                id={`catalog-tab-${f.id}`}
-                className={`catalog-tab ${isActive ? "is-active" : ""}`}
-                aria-pressed={isActive}
-                aria-controls={`catalog-panel-${f.id}`}
-                onClick={() => setActive(f.id)}
-              >
-                <FieldIcon name={f.icon} size={17} />
-                <span className="catalog-tab-name">{(d as any).fields?.[f.id]?.name ?? f.name}</span>
-                <span className="catalog-tab-count" aria-hidden="true">
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="modal-body" ref={bodyRef}>
-          <div className="catalog-grid">
-            {fields.map((f) => {
-              const list = productsByField(f.id);
-              return (
-                <div
-                  className={`catalog-field ${active === f.id ? "is-active" : ""}`}
-                  key={f.id}
-                  id={`catalog-panel-${f.id}`}
-                  role="region"
-                  aria-labelledby={`catalog-tab-${f.id}`}
-                >
-                  <div className="catalog-field-head">
-                    <span className="catalog-field-icon">
-                      <FieldIcon name={f.icon} size={18} />
-                    </span>
-                    <div className="catalog-field-title">
-                      <div className="catalog-field-name">{(d as any).fields?.[f.id]?.name ?? f.name}</div>
-                      <div className="catalog-field-count">
-                        {list.length} {list.length === 1 ? t("nav.solutions_one") : t("nav.solutions_other")}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="catalog-list">
-                    {list.map((p) => (
-                      <Link
-                        key={p.slug}
-                        href={`/servicios?campo=${p.field}&producto=${p.slug}`}
-                        onClick={onClose}
-                        className="catalog-link"
-                      >
-                        <span className="catalog-link-name">{p.name}</span>
-                        <span className="catalog-link-meta">
-                          <span className="catalog-price">{priceAnchor(p)}</span>
-                          <IconChevronRight size={14} className="catalog-chevron" />
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="catalog-contact">
-            <div className="catalog-contact-item">
-              <IconPin size={15} />
-              <span>
-                {t("brand.park")} — {t("brand.location")}
-              </span>
-            </div>
-            <a className="catalog-contact-item catalog-contact-link" href="mailto:contacto@omni.cu">
-              <IconMail size={15} />
-              <span>contacto@omni.cu</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MobileMenu({ open, onClose, path }: { open: boolean; onClose: () => void; path: string }) {
-  const { t } = useI18n();
-  const panelRef = useModal(open, onClose);
-
-  if (!open) return null;
-
-  return (
-    <div className="modal-shell">
-      <div className="modal-backdrop" onClick={onClose} />
-      <div
-        className="modal-panel mobile-menu-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("nav.navigation")}
-        tabIndex={-1}
-        ref={panelRef}
-      >
-        <div className="modal-head">
-          <div className="modal-head-brand">
-            <Img
-              className="modal-brand-logo"
-              src="/brand/omni-logo-on-light.svg"
-              alt="OMNI"
-              width={770}
-              height={222}
-            />
-            <div className="modal-sub">{t("nav.navigation")}</div>
-          </div>
-          <button type="button" className="modal-close" onClick={onClose} aria-label={t("nav.close")}>
-            <IconClose size={20} />
-          </button>
-        </div>
-        <div className="modal-body">
-          <nav className="mobile-nav" aria-label={t("nav.navigation")}>
-            {navItems.map((item) => (
-              <Link
-                key={item.to}
-                href={item.to}
-                onClick={onClose}
-                className={`mobile-nav-link ${path === item.to ? "is-active" : ""}`}
-                aria-current={path === item.to ? "page" : undefined}
-              >
-                {t(item.key)}
-              </Link>
-            ))}
-            <Link href="/login" onClick={onClose} className="mobile-nav-link mobile-nav-link--accent">
-              {t("nav.login")}
-            </Link>
-          </nav>
-          <div className="catalog-contact catalog-contact--menu">
-            <div className="catalog-contact-item">
-              <IconPin size={15} />
-              <span>
-                {t("brand.park")} — {t("brand.location")}
-              </span>
-            </div>
-            <a className="catalog-contact-item catalog-contact-link" href="mailto:contacto@omni.cu">
-              <IconMail size={15} />
-              <span>contacto@omni.cu</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Footer() {
+const Footer = memo(function Footer() {
   const { t, d } = useI18n();
   return (
     <footer className="footer">
@@ -386,7 +180,7 @@ function Footer() {
       </div>
     </footer>
   );
-}
+});
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
@@ -442,6 +236,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               type="button"
               className="icon-btn menu-btn"
               onClick={() => setMenuOpen(true)}
+              onPointerEnter={() => void MobileMenu.preload()}
+              onFocus={() => void MobileMenu.preload()}
               aria-label={t("nav.navigation")}
             >
               <IconMenu size={18} />
@@ -450,6 +246,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               type="button"
               className="icon-btn"
               onClick={() => setCatalogOpen(true)}
+              onPointerEnter={() => void CatalogModal.preload()}
+              onFocus={() => void CatalogModal.preload()}
               aria-label={t("nav.catalog")}
             >
               <IconGrid size={17} />
@@ -469,8 +267,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <Footer />
-      <CatalogModal open={catalogOpen} onClose={() => setCatalogOpen(false)} />
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} path={path} />
+      {catalogOpen && <CatalogModal onClose={() => setCatalogOpen(false)} />}
+      {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} path={path} />}
       <BackToTop />
     </div>
   );

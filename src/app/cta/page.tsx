@@ -5,7 +5,7 @@ import PageClient from "./page-client";
 
 const title = "Contacto OMNI | Hablemos de tu proyecto de ciberseguridad";
 const description =
-  "Cuéntanos qué necesitas proteger o mejorar. Evaluamos tu infraestructura y te proponemos la solución OMNI adecuada. Escríbenos a contacto@omni.cu.";
+  "Cuéntanos qué necesitas proteger. Evaluamos tu infraestructura y te proponemos ciberseguridad asegurada e IA local. Escríbenos a contacto@omni.cu.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -15,6 +15,8 @@ export const metadata: Metadata = pageMetadata({
     "contacto OMNI",
     "contacto@omni.cu",
     "ciberseguridad Cuba",
+    "ciberseguridad asegurada",
+    "auditoría de seguridad La Habana",
     "IA local Cuba",
     "solicitar información OMNI",
     "evaluación de infraestructura",

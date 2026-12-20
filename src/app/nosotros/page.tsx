@@ -3,9 +3,9 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbNode, jsonLdGraph, pageMetadata, webPageNode } from "../../lib/seo";
 import PageClient from "./page-client";
 
-const title = "Sobre Nosotros | OMNI, tecnología cubana e IA local";
+const title = "Sobre Nosotros | OMNI, ciberseguridad cubana e IA local";
 const description =
-  "Conoce a OMNI: empresa cubana del Parque Científico Tecnológico de La Habana, en alianza con AGESP, con soporte nivel 3 y sistemas licenciados.";
+  "Conoce a OMNI, empresa cubana del Parque Científico Tecnológico de La Habana: ciberseguridad asegurada, auditoría en La Habana e IA local.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -14,6 +14,8 @@ export const metadata: Metadata = pageMetadata({
   keywords: [
     "OMNI Cuba",
     "empresa cubana de ciberseguridad",
+    "ciberseguridad asegurada",
+    "auditoría de seguridad La Habana",
     "Parque Científico Tecnológico de La Habana",
     "AGESP",
     "IA local",

@@ -8,6 +8,30 @@ type Props = {
   as?: "div" | "section" | "li" | "article";
 };
 
+/** One shared observer for every Reveal instance, created lazily on first use. */
+type RevealCallback = () => void;
+let sharedObserver: IntersectionObserver | null = null;
+const revealCallbacks = new Map<Element, RevealCallback>();
+
+function getSharedObserver(): IntersectionObserver {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const cb = revealCallbacks.get(entry.target);
+          if (!cb) continue;
+          revealCallbacks.delete(entry.target);
+          sharedObserver?.unobserve(entry.target);
+          cb();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
+    );
+  }
+  return sharedObserver;
+}
+
 /**
  * Progressive enhancement: content is always visible by default (SSR / no-JS).
  * If the element starts below the fold, it is hidden and faded in on first
@@ -35,19 +59,12 @@ export default function Reveal({ children, className = "", delay = 0, as = "div"
 
     setState("pending");
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setState("shown");
-            io.disconnect();
-          }
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
-    );
+    const io = getSharedObserver();
+    revealCallbacks.set(node, () => setState("shown"));
     io.observe(node);
-    return () => io.disconnect();
+    return () => {
+      if (revealCallbacks.delete(node)) io.unobserve(node);
+    };
   }, []);
 
   const Tag = as as any;

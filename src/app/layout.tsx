@@ -5,9 +5,9 @@ import SiteShell from "../components/SiteShell";
 import JsonLd from "../components/JsonLd";
 import { GLOBAL_NODES, OG_IMAGE, SITE_EMAIL, SITE_LOCALE, SITE_NAME, SITE_URL, jsonLdGraph } from "../lib/seo";
 
-const DEFAULT_TITLE = "OMNI | Ciberseguridad es Soberanía e IA local";
+const DEFAULT_TITLE = "OMNI | Ciberseguridad asegurada e IA local en Cuba";
 const DEFAULT_DESCRIPTION =
-  "OMNI, empresa cubana del Parque Científico Tecnológico de La Habana, incorpora ciberseguridad e IA local dentro de la infraestructura de tu organización.";
+  "OMNI ofrece ciberseguridad asegurada e IA local en Cuba: auditoría de seguridad en La Habana, SOC, soporte nivel 3 y soluciones on-premise.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   keywords: [
     "OMNI",
     "ciberseguridad Cuba",
+    "ciberseguridad asegurada",
+    "auditoría de seguridad La Habana",
+    "auditoría de seguridad",
     "IA local",
     "inteligencia artificial local",
     "soberanía tecnológica",

@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Accede o crea tu cuenta en el espacio de clientes OMNI para gestionar licencias, soporte y documentación de tu organización.",
   path: "/login",
-  keywords: ["acceso OMNI", "login OMNI", "registro OMNI", "clientes OMNI"],
+  keywords: ["acceso OMNI", "login OMNI", "registro OMNI", "clientes OMNI", "ciberseguridad asegurada"],
   noIndex: true,
 });
 

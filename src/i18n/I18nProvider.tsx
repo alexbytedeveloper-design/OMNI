@@ -11,12 +11,37 @@ const loaders: Record<Exclude<Lang, 'es'>, () => Promise<Dict>> = {
   ptbr: () => import('./locales/ptbr.json').then((m) => m.default as unknown as Dict),
 };
 
+/** Resolved dictionaries and in-flight requests, shared across provider instances. */
+const dictCache: Partial<Record<Lang, Dict>> = { es };
+const pendingLoads: Partial<Record<Exclude<Lang, 'es'>, Promise<Dict>>> = {};
+
+function loadLocale(lang: Exclude<Lang, 'es'>): Promise<Dict> {
+  const cached = dictCache[lang];
+  if (cached) return Promise.resolve(cached);
+  const inflight = pendingLoads[lang];
+  if (inflight) return inflight;
+  const request = loaders[lang]()
+    .then((loaded) => {
+      dictCache[lang] = loaded;
+      delete pendingLoads[lang];
+      return loaded;
+    })
+    .catch((error) => {
+      delete pendingLoads[lang];
+      throw error;
+    });
+  pendingLoads[lang] = request;
+  return request;
+}
+
 /**
  * Warms the on-demand locale chunks (no-op for Spanish, already bundled).
  * Called when the language menu opens so switching feels instant.
  */
 export function prefetchLocales() {
-  void Promise.all(Object.values(loaders).map((load) => load().catch(() => undefined)));
+  for (const lang of Object.keys(loaders) as Exclude<Lang, 'es'>[]) {
+    void loadLocale(lang).catch(() => undefined);
+  }
 }
 
 type Ctx = {
@@ -29,8 +54,19 @@ type Ctx = {
 };
 const I18nContext = createContext<Ctx | null>(null);
 
+const pathKeys = new Map<string, string[]>();
 function get(obj: any, path: string): any {
-  return path.split('.').reduce((acc, k) => (acc && acc[k] != null ? acc[k] : undefined), obj);
+  let keys = pathKeys.get(path);
+  if (!keys) {
+    keys = path.split('.');
+    pathKeys.set(path, keys);
+  }
+  let acc = obj;
+  for (const k of keys) {
+    if (acc == null) return undefined;
+    acc = acc[k];
+  }
+  return acc;
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
@@ -45,7 +81,13 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       setDict(es);
       return;
     }
-    loaders[next]()
+    const cached = dictCache[next];
+    if (cached) {
+      setLangState(next);
+      setDict(cached);
+      return;
+    }
+    loadLocale(next)
       .then((loaded) => {
         // Ignore stale responses when the user switched language again mid-load.
         if (requested.current !== next) return;

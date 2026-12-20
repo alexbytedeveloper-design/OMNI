@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import es from "../i18n/locales/es.json";
 import { fields, news as newsCatalog, priceAnchor, productsByField, services } from "../data/catalog";
 
-/** Canonical production origin. Override per deployment with NEXT_PUBLIC_SITE_URL. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://omni.cu").replace(/\/+$/, "");
+/** Canonical origin. Override per deployment with NEXT_PUBLIC_SITE_URL. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://omni-cibersecurity.vercel.app").replace(/\/+$/, "");
 export const SITE_NAME = "OMNI";
 export const SITE_EMAIL = "contacto@omni.cu";
 export const SITE_LOCALE = "es_CU";
@@ -103,10 +103,14 @@ export const ORGANIZATION_NODE: Record<string, unknown> = {
   },
   areaServed: [
     { "@type": "Country", name: "Cuba" },
+    { "@type": "AdministrativeArea", name: "Latinoamérica y el Caribe" },
     { "@type": "AdministrativeArea", name: "Internacional" },
   ],
   knowsAbout: [
     "Ciberseguridad",
+    "Ciberseguridad asegurada",
+    "Ciberseguridad Cuba",
+    "Auditoría de seguridad en La Habana",
     "Inteligencia artificial local",
     "Soberanía tecnológica",
     "Centro de operaciones de seguridad (SOC)",
