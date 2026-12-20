@@ -42,7 +42,8 @@
     "slide": "Imagen",
     "of": "de",
     "loading": "Cargando…",
-    "all": "Todos"
+    "all": "Todos",
+    "skip": "Saltar al contenido"
   },
   "home": {
     "kicker": "Parque Científico Tecnológico de La Habana",
@@ -53,7 +54,7 @@
     "ctaSecondary": "Conocer OMNI",
     "ecoLabel": "Ecosistema OMNI",
     "ecoTitle": "Una sola plataforma, dentro de tu red",
-    "ecoText": "Cuatro campos de acción y veinte soluciones que se instalan donde ya operas. Sin infraestructura nueva, sin sacar tus datos de la organización.",
+    "ecoText": "Cuatro campos de acción y diecinueve soluciones que se instalan donde ya operas. Sin infraestructura nueva, sin sacar tus datos de la organización.",
     "ecoFoot": "No vendemos infraestructura. Incorporamos nuestras soluciones dentro de la que ya tienes.",
     "statFields": "Campos",
     "statSolutions": "Soluciones",
@@ -112,7 +113,7 @@
     "heroKicker": "Servicios OMNI",
     "heroTitleA": "Soluciones que se incorporan a ",
     "heroTitleB": "tu infraestructura",
-    "heroLead": "Cuatro campos, veinte soluciones. IA local, soporte nivel 3 y sistemas licenciados. Elige un campo para explorar sus servicios.",
+    "heroLead": "Cuatro campos, diecinueve soluciones. IA local, soporte nivel 3 y sistemas licenciados. Elige un campo para explorar sus servicios.",
     "fieldsKicker": "Campos de acción",
     "fieldsTitleA": "Elige un campo para ver sus ",
     "fieldsTitleB": "servicios",

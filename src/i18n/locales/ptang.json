@@ -42,7 +42,8 @@
     "slide": "Imagem",
     "of": "de",
     "loading": "A carregar…",
-    "all": "Todos"
+    "all": "Todos",
+    "skip": "Saltar para o conteúdo"
   },
   "home": {
     "kicker": "Parque Científico e Tecnológico de Havana",
@@ -53,7 +54,7 @@
     "ctaSecondary": "Conhecer a OMNI",
     "ecoLabel": "Ecossistema OMNI",
     "ecoTitle": "Uma só plataforma, dentro da sua rede",
-    "ecoText": "Quatro campos de ação e vinte soluções que se instalam onde já opera. Sem infraestrutura nova, sem retirar os dados da organização.",
+    "ecoText": "Quatro campos de ação e dezenove soluções que se instalam onde já opera. Sem infraestrutura nova, sem retirar os dados da organização.",
     "ecoFoot": "Não vendemos infraestrutura. Incorporamos as nossas soluções dentro da que já tem.",
     "statFields": "Campos",
     "statSolutions": "Soluções",
@@ -112,7 +113,7 @@
     "heroKicker": "Serviços OMNI",
     "heroTitleA": "Soluções que se incorporam à ",
     "heroTitleB": "sua infraestrutura",
-    "heroLead": "Quatro campos, vinte soluções. IA local, suporte nível 3 e sistemas licenciados. Escolha um campo para explorar os seus serviços.",
+    "heroLead": "Quatro campos, dezenove soluções. IA local, suporte nível 3 e sistemas licenciados. Escolha um campo para explorar os seus serviços.",
     "fieldsKicker": "Campos de ação",
     "fieldsTitleA": "Escolha um campo para ver os seus ",
     "fieldsTitleB": "serviços",

@@ -16,6 +16,7 @@ import {
   IconBolt,
 } from "./Icons";
 import { useI18n } from "../i18n/I18nProvider";
+import { useModal } from "../hooks/useModal";
 
 const isFieldId = (v: string | null): v is FieldId =>
   v === "ciberseguridad" || v === "empresarial" || v === "arte" || v === "sociedad";
@@ -60,28 +61,15 @@ function SpecPlate({ p }: { p: Product }) {
       <span className="product-hw-value">
         vCPU: {p.hardware.vcpu} | RAM: {p.hardware.ram} | Disco: {p.hardware.disco} | GPU: {p.hardware.gpu}
       </span>
-      {p.hardware.nota && <div className="detail-note" style={{ marginTop: 8 }}>{p.hardware.nota}</div>}
+      {p.hardware.nota && <div className="detail-note spec-note">{p.hardware.nota}</div>}
     </div>
   );
 }
 
 function ProductModal({ product, onClose }: { product: Product | null; onClose: () => void }) {
   const { t, d } = useI18n();
-  const panelRef = useRef<HTMLDivElement>(null);
   const open = !!product;
-
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    panelRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prev;
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
+  const panelRef = useModal(open, onClose);
 
   const local = product ? ((d as any).products?.[product.slug] ?? {}) : {};
   const images = useMemo(() => {
@@ -103,7 +91,7 @@ function ProductModal({ product, onClose }: { product: Product | null; onClose: 
         <div className="modal-head">
           <div>
             <span className="detail-kicker">{local.tag ?? product.tag}</span>
-            <h2 className="modal-title" style={{ fontSize: "1.35rem", letterSpacing: 0 }}>{product.name}</h2>
+            <h2 className="modal-title detail-title">{product.name}</h2>
           </div>
           <button type="button" className="modal-close" onClick={onClose} aria-label={t("common.close")}>
             <IconClose size={20} />
@@ -116,7 +104,7 @@ function ProductModal({ product, onClose }: { product: Product | null; onClose: 
 
             <div>
               <section className="detail-block">
-                <span className="detail-label"><IconBolt size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }} />{t("services.description")}</span>
+                <span className="detail-label"><IconBolt size={13} />{t("services.description")}</span>
                 <p className="detail-desc">{local.description ?? product.description}</p>
               </section>
 
@@ -126,7 +114,7 @@ function ProductModal({ product, onClose }: { product: Product | null; onClose: 
               </section>
 
               <section className="detail-block">
-                <span className="detail-label"><IconCheck size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }} />{t("services.includes")}</span>
+                <span className="detail-label"><IconCheck size={13} />{t("services.includes")}</span>
                 <ul className="detail-list">
                   {(local.includes ?? product.includes).map((item: string) => (
                     <li key={item}>{item}</li>
@@ -135,24 +123,24 @@ function ProductModal({ product, onClose }: { product: Product | null; onClose: 
               </section>
 
               <section className="detail-block">
-                <span className="detail-label"><IconCpu size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }} />{t("services.hardware")}</span>
+                <span className="detail-label"><IconCpu size={13} />{t("services.hardware")}</span>
                 <div className="detail-hw">
                   <div><strong>vCPU:</strong> {product.hardware.vcpu}</div>
                   <div><strong>RAM:</strong> {product.hardware.ram}</div>
                   <div><strong>Disco:</strong> {product.hardware.disco}</div>
                   <div><strong>GPU:</strong> {product.hardware.gpu}</div>
-                  {product.hardware.nota && <div style={{ marginTop: 8 }}>{product.hardware.nota}</div>}
+                  {product.hardware.nota && <div className="detail-hw-note">{product.hardware.nota}</div>}
                 </div>
               </section>
 
               <section className="detail-block">
-                <span className="detail-label"><IconTag size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }} />{t("services.prices")}</span>
+                <span className="detail-label"><IconTag size={13} />{t("services.prices")}</span>
                 <div className="detail-prices">
                   {product.prices.map((row) => (
                     <div className="price-pill" key={row.concepto}>
                       <span className="price-pill-label">{row.concepto}</span>
                       <span className="price-pill-value">{row.valor}</span>
-                      {row.nota && <span className="price-pill-label" style={{ marginTop: 4, textTransform: "none", letterSpacing: 0 }}>{row.nota}</span>}
+                      {row.nota && <span className="price-pill-label price-pill-note">{row.nota}</span>}
                     </div>
                   ))}
                 </div>

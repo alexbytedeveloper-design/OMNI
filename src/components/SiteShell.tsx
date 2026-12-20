@@ -3,16 +3,16 @@ import Img from "./Img";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { fields, priceAnchor, productsByField } from "../data/catalog";
+import { fields, priceAnchor, productsByField, type FieldId } from "../data/catalog";
 import {
   IconClose,
   IconGrid,
   IconMenu,
   IconChevronDown,
+  IconChevronRight,
   IconArrowLeft,
   IconLock,
   IconGlobe,
-  IconCheck,
   IconMail,
   IconPin,
   FieldIcon,
@@ -20,6 +20,7 @@ import {
 import { prefetchLocales, useI18n } from "../i18n/I18nProvider";
 import { LANGS, LANG_LABELS, LANG_NAMES, type Lang } from "../i18n/config";
 import BackToTop from "./BackToTop";
+import { useModal } from "../hooks/useModal";
 
 const navItems = [
   { to: "/", key: "nav.home" },
@@ -44,13 +45,19 @@ function LangSwitcher() {
   const { lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        btnRef.current?.focus();
+      }
+    };
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -62,6 +69,7 @@ function LangSwitcher() {
   return (
     <div className="lang" ref={ref}>
       <button
+        ref={btnRef}
         type="button"
         className="icon-btn"
         aria-expanded={open}
@@ -88,6 +96,7 @@ function LangSwitcher() {
               onClick={() => {
                 setLang(l as Lang);
                 setOpen(false);
+                btnRef.current?.focus();
               }}
             >
               <span>{LANG_NAMES[l]}</span>
@@ -102,20 +111,17 @@ function LangSwitcher() {
 
 function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, d } = useI18n();
-  const panelRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<FieldId>("ciberseguridad");
+  const panelRef = useModal(open, onClose);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    panelRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prev;
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
+    if (open) setActive("ciberseguridad");
+  }, [open]);
+
+  useEffect(() => {
+    if (open && bodyRef.current) bodyRef.current.scrollTop = 0;
+  }, [open, active]);
 
   if (!open) return null;
 
@@ -148,17 +154,47 @@ function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void })
           </button>
         </div>
 
-        <div className="modal-body">
+        <div className="catalog-tabs" role="group" aria-label={t("nav.catalog")}>
+          {fields.map((f) => {
+            const count = productsByField(f.id).length;
+            const isActive = active === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                id={`catalog-tab-${f.id}`}
+                className={`catalog-tab ${isActive ? "is-active" : ""}`}
+                aria-pressed={isActive}
+                aria-controls={`catalog-panel-${f.id}`}
+                onClick={() => setActive(f.id)}
+              >
+                <FieldIcon name={f.icon} size={17} />
+                <span className="catalog-tab-name">{(d as any).fields?.[f.id]?.name ?? f.name}</span>
+                <span className="catalog-tab-count" aria-hidden="true">
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="modal-body" ref={bodyRef}>
           <div className="catalog-grid">
             {fields.map((f) => {
               const list = productsByField(f.id);
               return (
-                <div className="catalog-field" key={f.id}>
+                <div
+                  className={`catalog-field ${active === f.id ? "is-active" : ""}`}
+                  key={f.id}
+                  id={`catalog-panel-${f.id}`}
+                  role="region"
+                  aria-labelledby={`catalog-tab-${f.id}`}
+                >
                   <div className="catalog-field-head">
                     <span className="catalog-field-icon">
                       <FieldIcon name={f.icon} size={18} />
                     </span>
-                    <div>
+                    <div className="catalog-field-title">
                       <div className="catalog-field-name">{(d as any).fields?.[f.id]?.name ?? f.name}</div>
                       <div className="catalog-field-count">
                         {list.length} {list.length === 1 ? t("nav.solutions_one") : t("nav.solutions_other")}
@@ -174,7 +210,10 @@ function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void })
                         className="catalog-link"
                       >
                         <span className="catalog-link-name">{p.name}</span>
-                        <span className="catalog-price">{priceAnchor(p)}</span>
+                        <span className="catalog-link-meta">
+                          <span className="catalog-price">{priceAnchor(p)}</span>
+                          <IconChevronRight size={14} className="catalog-chevron" />
+                        </span>
                       </Link>
                     ))}
                   </div>
@@ -190,10 +229,10 @@ function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void })
                 {t("brand.park")} — {t("brand.location")}
               </span>
             </div>
-            <div className="catalog-contact-item">
+            <a className="catalog-contact-item catalog-contact-link" href="mailto:contacto@omni.cu">
               <IconMail size={15} />
               <span>contacto@omni.cu</span>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -201,23 +240,9 @@ function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void })
   );
 }
 
-
 function MobileMenu({ open, onClose, path }: { open: boolean; onClose: () => void; path: string }) {
   const { t } = useI18n();
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    panelRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prev;
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
+  const panelRef = useModal(open, onClose);
 
   if (!open) return null;
 
@@ -264,15 +289,17 @@ function MobileMenu({ open, onClose, path }: { open: boolean; onClose: () => voi
               {t("nav.login")}
             </Link>
           </nav>
-          <div className="catalog-contact" style={{ marginTop: 20 }}>
+          <div className="catalog-contact catalog-contact--menu">
             <div className="catalog-contact-item">
               <IconPin size={15} />
-              <span>{t("brand.park")} — {t("brand.location")}</span>
+              <span>
+                {t("brand.park")} — {t("brand.location")}
+              </span>
             </div>
-            <div className="catalog-contact-item">
+            <a className="catalog-contact-item catalog-contact-link" href="mailto:contacto@omni.cu">
               <IconMail size={15} />
               <span>contacto@omni.cu</span>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -286,7 +313,7 @@ function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div>
+          <div className="footer-brand-col">
             <div className="footer-brand">
               <Img
                 loading="lazy"
@@ -308,7 +335,7 @@ function Footer() {
             </div>
           </div>
 
-          <div>
+          <nav aria-label={t("nav.navigation")}>
             <div className="footer-col-title">{t("nav.navigation")}</div>
             {navItems.map((item) => (
               <Link key={item.to} href={item.to} className="footer-link">
@@ -318,20 +345,20 @@ function Footer() {
             <Link href="/login" className="footer-link">
               {t("nav.login")}
             </Link>
-          </div>
+          </nav>
 
-          <div>
+          <nav aria-label={t("nav.services")}>
             <div className="footer-col-title">{t("nav.services")}</div>
             {fields.map((f) => (
               <Link key={f.id} href={`/servicios?campo=${f.id}`} className="footer-link">
                 {(d as any).fields?.[f.id]?.name ?? f.name}
               </Link>
             ))}
-          </div>
+          </nav>
 
-          <div>
+          <div className="footer-contact-col">
             <div className="footer-col-title">{t("nav.contact")}</div>
-            <p className="footer-contact">
+            <address className="footer-contact">
               <span className="footer-contact-line">
                 <IconPin size={15} />
                 <span>
@@ -342,9 +369,11 @@ function Footer() {
               </span>
               <span className="footer-contact-line">
                 <IconMail size={15} />
-                <span>contacto@omni.cu</span>
+                <a href="mailto:contacto@omni.cu" className="footer-contact-link">
+                  contacto@omni.cu
+                </a>
               </span>
-            </p>
+            </address>
           </div>
         </div>
 
@@ -373,6 +402,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="shell">
+      <a href="#main" className="skip-link">
+        {t("common.skip")}
+      </a>
       <header className="site-header is-solid">
         <div className="wrap header-inner">
           <div className="header-left">
@@ -424,7 +456,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               <span className="icon-btn-label">{t("nav.catalog")}</span>
             </button>
             <LangSwitcher />
-            <Link href="/login" className="icon-btn icon-btn--accent">
+            <Link href="/login" className="icon-btn icon-btn--accent" aria-label={t("nav.access")}>
               <IconLock size={16} />
               <span className="icon-btn-label">{t("nav.access")}</span>
             </Link>
@@ -432,7 +464,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="main">{children}</main>
+      <main id="main" className="main" tabIndex={-1}>
+        {children}
+      </main>
 
       <Footer />
       <CatalogModal open={catalogOpen} onClose={() => setCatalogOpen(false)} />
