@@ -17,7 +17,7 @@ import {
   IconPin,
   FieldIcon,
 } from "./Icons";
-import { useI18n } from "../i18n/I18nProvider";
+import { prefetchLocales, useI18n } from "../i18n/I18nProvider";
 import { LANGS, LANG_LABELS, LANG_NAMES, type Lang } from "../i18n/config";
 import BackToTop from "./BackToTop";
 
@@ -34,7 +34,7 @@ const navItems = [
 function Brand() {
   return (
     <span className="brand">
-      <Img decoding="async" className="brand-logo" src="/brand/omni-logo-on-dark.png" alt="" width={576} height={166} />
+      <Img decoding="async" className="brand-logo" src="/brand/omni-logo-on-dark.svg" alt="" width={770} height={222} />
       <span className="brand-tag">Cybersecurity / Local AI</span>
     </span>
   );
@@ -67,7 +67,10 @@ function LangSwitcher() {
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={LANG_NAMES[lang]}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (!open) prefetchLocales();
+          setOpen((v) => !v);
+        }}
       >
         <IconGlobe size={17} />
         <span>{LANG_LABELS[lang]}</span>
@@ -133,10 +136,10 @@ function CatalogModal({ open, onClose }: { open: boolean; onClose: () => void })
               loading="lazy"
               decoding="async"
               className="modal-brand-logo"
-              src="/brand/omni-logo-on-light.png"
+              src="/brand/omni-logo-on-light.svg"
               alt="OMNI"
-              width={576}
-              height={166}
+              width={770}
+              height={222}
             />
             <div className="modal-sub">{t("nav.catalog")}</div>
           </div>
@@ -233,10 +236,10 @@ function MobileMenu({ open, onClose, path }: { open: boolean; onClose: () => voi
           <div className="modal-head-brand">
             <Img
               className="modal-brand-logo"
-              src="/brand/omni-logo-on-light.png"
+              src="/brand/omni-logo-on-light.svg"
               alt="OMNI"
-              width={576}
-              height={166}
+              width={770}
+              height={222}
             />
             <div className="modal-sub">{t("nav.navigation")}</div>
           </div>
@@ -289,10 +292,10 @@ function Footer() {
                 loading="lazy"
                 decoding="async"
                 className="footer-brand-logo"
-                src="/brand/omni-logo-on-light.png"
+                src="/brand/omni-logo-on-light.svg"
                 alt="OMNI"
-                width={576}
-                height={166}
+                width={770}
+                height={222}
               />
             </div>
             <div className="footer-tagline">{t("brand.slogan")}</div>

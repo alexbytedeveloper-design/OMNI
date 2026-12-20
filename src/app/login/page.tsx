@@ -150,6 +150,15 @@ export default function Page() {
       <section className="band band--paper auth-band">
         <div className="wrap auth-grid">
           <div>
+            <Img
+              className="auth-brand-logo"
+              src="/brand/omni-logo-on-light.svg"
+              alt="OMNI"
+              width={770}
+              height={222}
+              loading="eager"
+              decoding="async"
+            />
             <h1 className="h2" style={{ fontSize: "clamp(2rem, 4.2vw, 3.2rem)" }}>
               {t("login.titleA")}
               <span className="accent">{t("login.titleB")}</span>

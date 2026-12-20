@@ -44,6 +44,15 @@ export default function Page() {
             loading="eager" fetchPriority="high" decoding="async" />
         </div>
         <div className="wrap page-hero-inner">
+          <Img
+            className="page-hero-brand"
+            src="/brand/omni-logo-on-dark.svg"
+            alt="OMNI"
+            width={770}
+            height={222}
+            loading="eager"
+            decoding="async"
+          />
           <h1 className="page-hero-title">
             {t("contact.heroTitleA")}
             <span className="accent">{t("contact.heroTitleB")}</span>
