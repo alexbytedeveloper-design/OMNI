@@ -201,7 +201,7 @@ export default function ServicesView() {
                           src={p.image}
                           alt={p.name}
                           loading="lazy"
-                          sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, 33vw"
+                          sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, (max-width: 1120px) 33vw, 25vw"
                         />
                         <span className="product-tag">{local.tag ?? p.tag}</span>
                       </div>
@@ -242,19 +242,15 @@ export default function ServicesView() {
           </div>
           <div className="products-grid">
             {services.map((s) => (
-              <article className="card card-pad" key={s.name}>
+              <article className="card service-card" key={s.name}>
                 <h3 className="product-name">{s.name}</h3>
-                <p className="product-desc" style={{ marginTop: 8 }}>
-                  {s.description}
-                </p>
-                <div className="product-foot" style={{ marginTop: 16 }}>
+                <p className="product-desc">{s.description}</p>
+                <div className="product-foot">
                   <div>
                     <span className="price-pill-label">{t("services.prices")}</span>
                     <span className="product-price">{s.price}</span>
                   </div>
-                  <span className="muted" style={{ fontSize: "0.76rem" }}>
-                    {s.unit}
-                  </span>
+                  <span className="service-unit">{s.unit}</span>
                 </div>
               </article>
             ))}

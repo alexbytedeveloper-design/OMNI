@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import es from "./locales/es.json";
 import en from "./locales/en.json";
 import ptang from "./locales/ptang.json";
 import ptbr from "./locales/ptbr.json";
 import { products, fields, services } from "../data/catalog";
+import { partners } from "../data/partners";
 
 type Dict = Record<string, any>;
 const locales: Record<string, Dict> = { es, en, ptang, ptbr };
@@ -89,6 +92,29 @@ describe("locale files", () => {
       expect(locales[lang].newsList.length).toBeGreaterThan(0);
       expect(Array.isArray(locales[lang].promosList)).toBe(true);
       expect(locales[lang].promosList.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("never mentions AGESP in public locale copy", () => {
+    for (const lang of langs) {
+      expect(JSON.stringify(locales[lang]).toLowerCase(), `${lang} mentions agesp`).not.toContain("agesp");
+    }
+  });
+
+  it("partner marquee loop matches the partner logo assets", () => {
+    for (const lang of langs) {
+      const loop = locales[lang].home?.partnersLoop;
+      expect(Array.isArray(loop), `${lang}.home.partnersLoop`).toBe(true);
+      expect(loop.length, `${lang} partner count`).toBe(partners.length);
+      for (const item of loop) {
+        expect(typeof item.name, `${lang} partner name`).toBe("string");
+        expect(item.name.length, `${lang} partner name length`).toBeGreaterThan(0);
+        expect(typeof item.role, `${lang} partner role`).toBe("string");
+      }
+    }
+    for (const partner of partners) {
+      expect(partner.logoSrc.startsWith("/partners/"), partner.id).toBe(true);
+      expect(existsSync(join(process.cwd(), "public", partner.logoSrc)), `${partner.logoSrc} exists`).toBe(true);
     }
   });
 });

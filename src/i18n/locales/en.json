@@ -24,7 +24,7 @@
     "sub": "Local AI solutions Science and Technology Park of Havana",
     "location": "Havana, Cuba",
     "park": "Science and Technology Park of Havana",
-    "alliance": "In alliance with AGESP",
+    "alliance": "In alliance with partners",
     "support": "Level 3 support Licensed systems",
     "footerText": "A Cuban company from the Science and Technology Park of Havana. We embed cybersecurity and local AI inside each organisation’s infrastructure, without taking its data out of the network.",
     "rights": "All rights reserved.",
@@ -92,11 +92,9 @@
     "whyKicker": "Why OMNI",
     "whyTitleA": "Trust built on ",
     "whyTitleB": "clear principles",
-    "whyLead": "We are a scientific project of the Science and Technology Park of Havana, in alliance with AGESP. We work to strengthen cybersecurity and technological sovereignty.",
+    "whyLead": "We are a scientific project of the Science and Technology Park of Havana. Together with our partners, we work to strengthen cybersecurity and technological sovereignty.",
     "alliancePark": "Science and Technology Park of Havana",
     "allianceParkText": "Incubated and developed in Cuba’s leading scientific hub.",
-    "allianceAgesp": "In alliance with AGESP",
-    "allianceAgespText": "An alliance that brings licensed solutions and real support to every organisation.",
     "commitments": "OMNI commitments",
     "newsKicker": "News and promotions",
     "newsTitleA": "What is new in the ",
@@ -107,7 +105,37 @@
     "finalTitle": "Bring cybersecurity into your infrastructure",
     "finalLead": "Tell us what you need. We assess your case and propose the right OMNI solution, with local deployment and level 3 support.",
     "finalPrimary": "Talk to OMNI",
-    "finalSecondary": "Explore services"
+    "finalSecondary": "Explore services",
+    "alliancePartners": "Partner alliance",
+    "alliancePartnersText": "A partner network that brings licensed solutions and real support to every organisation.",
+    "partnersLabel": "Partner network",
+    "partnersNote": "Alliances to deploy, license and support every solution.",
+    "partnersLoop": [
+      {
+        "name": "Technology partner",
+        "role": "Integration and infrastructure"
+      },
+      {
+        "name": "Licensing partner",
+        "role": "Software and level 3 support"
+      },
+      {
+        "name": "Deployment partner",
+        "role": "On-premise rollout"
+      },
+      {
+        "name": "Consulting partner",
+        "role": "Compliance and risk management"
+      },
+      {
+        "name": "Training partner",
+        "role": "Specialised training"
+      },
+      {
+        "name": "Support partner",
+        "role": "Ongoing accompaniment"
+      }
+    ]
   },
   "services": {
     "heroKicker": "OMNI Services",
@@ -146,7 +174,7 @@
     "whoTitle": "We are OMNI",
     "p1": "OMNI is a Cuban company incubated at the Science and Technology Park of Havana, focused on improving national efficiency by strengthening cybersecurity and artificial intelligence.",
     "p2": "We do not sell infrastructure. We embed our solutions directly inside the client’s infrastructure so they keep control of their data and operations.",
-    "p3": "We work in alliance with AGESP. All our systems are licensed and come with level 3 support. We also adapt them to each organisation’s own needs.",
+    "p3": "We work alongside our partners. All our systems are licensed and come with level 3 support. We also adapt them to each organisation’s own needs.",
     "point1": "Local AI",
     "point1Text": "Models run inside your network.",
     "point2": "Level 3 support",
@@ -160,12 +188,12 @@
     "noteTitle": "Cybersecurity is Sovereignty",
     "noteText": "Protecting an organisation’s infrastructure is also protecting its autonomy.",
     "partnersKicker": "Where OMNI is born",
-    "partnersTitle": "Scientific backing and a real alliance",
-    "partnersLead": "A scientific project with institutional backing and a solid commercial alliance.",
+    "partnersTitle": "Scientific backing and a partner alliance",
+    "partnersLead": "A scientific project with institutional backing and a network of commercial partners.",
     "partnerPark": "Science and Technology Park of Havana",
     "partnerParkText": "Incubation, research and development in Cuba’s leading scientific hub.",
-    "partnerAgesp": "AGESP",
-    "partnerAgespText": "Commercial alliance for deployment, licensing and support."
+    "partnerNetwork": "Partner network",
+    "partnerNetworkText": "Commercial alliance for deployment, licensing and support."
   },
   "contact": {
     "heroKicker": "Contact",
@@ -240,12 +268,12 @@
     "confirm": "Confirm password",
     "enter": "Sign in",
     "createBtn": "Create account",
-    "note": "A working demo with no database: the account is stored encrypted in this browser.",
+    "note": "Session protected by a signed cookie. The demo account is stored on the demo server.",
     "errRequired": "Complete all required fields.",
     "errEmail": "Enter a valid email address.",
     "errPassword": "The password must be at least 8 characters long.",
     "errMatch": "Passwords do not match.",
-    "errExists": "An account with this email already exists in this browser.",
+    "errExists": "An account with this email already exists.",
     "errCredentials": "Wrong email or password.",
     "okRegister": "Account created. You can sign in now.",
     "sessionTitle": "Signed in",
@@ -254,7 +282,9 @@
     "signedAs": "Signed in as",
     "benefits1": "Licences and renewals",
     "benefits2": "Technical documentation",
-    "benefits3": "Level 3 support"
+    "benefits3": "Level 3 support",
+    "errRate": "Too many attempts. Please wait a few minutes and try again.",
+    "errServer": "The request could not be completed. Please try again."
   },
   "faq": {
     "heroKicker": "FAQ",

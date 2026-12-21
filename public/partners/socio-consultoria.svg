@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Socio de consultoría">
+  <rect width="48" height="48" rx="12" fill="#C48A52"/>
+  <circle cx="24" cy="24" r="12.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  <circle cx="24" cy="24" r="6.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity="0.8"/>
+  <circle cx="24" cy="24" r="2.4" fill="#FFFFFF"/>
+  <path d="M24 11.5v5M24 31.5v5M11.5 24h5M31.5 24h5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

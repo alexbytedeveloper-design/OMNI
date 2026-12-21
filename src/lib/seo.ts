@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import es from "../i18n/locales/es.json";
 import { fields, news as newsCatalog, priceAnchor, productsByField, services } from "../data/catalog";
+import type { Lang } from "../i18n/config";
+import { getDictionary } from "../i18n/getDictionary";
+import { ROUTE_META, ROUTE_NAMES } from "../i18n/meta";
+import { hreflangUrls, localizedPath, type RouteKey } from "../i18n/routes";
 
 /** Canonical origin. Override per deployment with NEXT_PUBLIC_SITE_URL. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://omni-cibersecurity.vercel.app").replace(/\/+$/, "");
@@ -19,42 +22,174 @@ export const OG_IMAGE = {
   alt: "OMNI | Ciberseguridad es Soberanía — IA local dentro de tu infraestructura",
 } as const;
 
-export const abs = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
-
-type MetaInput = {
-  title: string;
-  description: string;
-  path: string;
-  keywords?: string[];
-  noIndex?: boolean;
-  type?: "website" | "article";
+export const OG_LOCALES: Record<Lang, string> = {
+  es: "es_CU",
+  en: "en_US",
+  ptbr: "pt_BR",
+  ptang: "pt_AO",
 };
 
-/** Builds complete per-route metadata (canonical, Open Graph, Twitter, robots). */
-export function pageMetadata({ title, description, path, keywords, noIndex = false, type = "website" }: MetaInput): Metadata {
-  const url = abs(path);
-  const image = { ...OG_IMAGE, url: abs(OG_IMAGE.url) };
+export const IN_LANGUAGE: Record<Lang, string> = {
+  es: "es-CU",
+  en: "en",
+  ptbr: "pt-BR",
+  ptang: "pt-AO",
+};
+
+const ORG_DESCRIPTION: Record<Lang, string> = {
+  es: "Empresa cubana del Parque Científico Tecnológico de La Habana que incorpora ciberseguridad e inteligencia artificial local dentro de la infraestructura de cada organización.",
+  en: "Cuban company at the Science and Technology Park of Havana that embeds cybersecurity and local artificial intelligence inside every organisation's infrastructure.",
+  ptbr: "Empresa cubana do Parque Científico e Tecnológico de Havana que incorpora cibersegurança e inteligência artificial local dentro da infraestrutura de cada organização.",
+  ptang: "Empresa cubana do Parque Científico e Tecnológico de Havana que incorpora cibersegurança e inteligência artificial local dentro da infraestrutura de cada organização.",
+};
+
+const ORG_KNOWS_ABOUT: Record<Lang, string[]> = {
+  es: [
+    "Ciberseguridad",
+    "Ciberseguridad asegurada",
+    "Ciberseguridad Cuba",
+    "Auditoría de seguridad en La Habana",
+    "Inteligencia artificial local",
+    "Soberanía tecnológica",
+    "Centro de operaciones de seguridad (SOC)",
+    "OSINT",
+    "Soporte nivel 3",
+    "Cumplimiento y auditoría de seguridad",
+  ],
+  en: [
+    "Cybersecurity",
+    "Assured cybersecurity",
+    "Cybersecurity Cuba",
+    "Security audit in Havana",
+    "Local artificial intelligence",
+    "Technological sovereignty",
+    "Security operations centre (SOC)",
+    "OSINT",
+    "Level 3 support",
+    "Security compliance and auditing",
+  ],
+  ptbr: [
+    "Cibersegurança",
+    "Cibersegurança assegurada",
+    "Cibersegurança Cuba",
+    "Auditoria de segurança em Havana",
+    "Inteligência artificial local",
+    "Soberania tecnológica",
+    "Centro de operações de segurança (SOC)",
+    "OSINT",
+    "Suporte nível 3",
+    "Conformidade e auditoria de segurança",
+  ],
+  ptang: [
+    "Cibersegurança",
+    "Cibersegurança assegurada",
+    "Cibersegurança Cuba",
+    "Auditoria de segurança em Havana",
+    "Inteligência artificial local",
+    "Soberania tecnológica",
+    "Centro de operações de segurança (SOC)",
+    "OSINT",
+    "Suporte nível 3",
+    "Conformidade e auditoria de segurança",
+  ],
+};
+
+const TRANSVERSAL_CATEGORY: Record<Lang, string> = {
+  es: "Servicios transversales",
+  en: "Cross-cutting services",
+  ptbr: "Serviços transversais",
+  ptang: "Serviços transversais",
+};
+
+const CATALOG_NAME: Record<Lang, string> = {
+  es: "Catálogo de soluciones y servicios OMNI",
+  en: "OMNI solutions and services catalogue",
+  ptbr: "Catálogo de soluções e serviços OMNI",
+  ptang: "Catálogo de soluções e serviços OMNI",
+};
+
+const NEWS_LIST_NAME: Record<Lang, string> = {
+  es: "Noticias OMNI",
+  en: "OMNI news",
+  ptbr: "Notícias OMNI",
+  ptang: "Notícias OMNI",
+};
+
+const PROMOS_LIST_NAME: Record<Lang, string> = {
+  es: "Promociones OMNI",
+  en: "OMNI promotions",
+  ptbr: "Promoções OMNI",
+  ptang: "Promoções OMNI",
+};
+
+export const abs = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+
+/** Root metadata shared by each language tree (metadataBase, icons, manifest, app info). */
+export function rootMetadata(lang: Lang): Metadata {
+  const home = ROUTE_META[lang].home;
   return {
-    title: { absolute: title },
-    description,
-    ...(keywords?.length ? { keywords } : {}),
-    alternates: { canonical: url },
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: home.title,
+      template: "%s | OMNI",
+    },
+    description: home.description,
+    applicationName: SITE_NAME,
+    authors: [{ name: "OMNI", url: SITE_URL }],
+    creator: "OMNI",
+    publisher: "OMNI",
+    category: "technology",
+    formatDetection: { telephone: false, email: false, address: false },
+    icons: {
+      icon: [
+        { url: "/brand/omni-icon.svg", type: "image/svg+xml" },
+        { url: "/brand/omni-icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/brand/omni-icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: "/brand/omni-icon.svg",
+      apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
+    manifest: "/manifest.webmanifest",
+    other: {
+      "contact:email": SITE_EMAIL,
+    },
+  };
+}
+
+/** Complete per-route, per-language metadata (canonical, hreflang, Open Graph, Twitter, robots). */
+export function routeMetadata(lang: Lang, key: RouteKey): Metadata {
+  const meta = ROUTE_META[lang][key];
+  const url = abs(localizedPath(lang, key));
+  const image = { ...OG_IMAGE, url: abs(OG_IMAGE.url) };
+  const alternateLocale = (Object.keys(OG_LOCALES) as Lang[])
+    .filter((l) => l !== lang)
+    .map((l) => OG_LOCALES[l]);
+
+  return {
+    title: { absolute: meta.title },
+    description: meta.description,
+    ...(meta.keywords?.length ? { keywords: meta.keywords } : {}),
+    alternates: {
+      canonical: url,
+      languages: hreflangUrls(key, SITE_URL),
+    },
     openGraph: {
-      type,
+      type: "website",
       url,
       siteName: SITE_NAME,
-      title,
-      description,
-      locale: SITE_LOCALE,
+      title: meta.title,
+      description: meta.description,
+      locale: OG_LOCALES[lang],
+      alternateLocale,
       images: [image],
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
+      title: meta.title,
+      description: meta.description,
       images: [{ url: image.url, alt: image.alt }],
     },
-    robots: noIndex
+    robots: meta.noIndex
       ? { index: false, follow: true, googleBot: { index: false, follow: true } }
       : {
           index: true,
@@ -75,78 +210,71 @@ export function jsonLdGraph(nodes: Record<string, unknown>[]) {
   return { "@context": "https://schema.org", "@graph": nodes };
 }
 
-export const ORGANIZATION_NODE: Record<string, unknown> = {
-  "@type": "Organization",
-  "@id": ORG_ID,
-  name: "OMNI",
-  alternateName: ["OMNI Cuba", "OMNI Ciberseguridad e IA local"],
-  url: abs("/"),
-  logo: {
-    "@type": "ImageObject",
-    "@id": `${SITE_URL}/#logo`,
-    url: abs(LOGO_URL),
-    contentUrl: abs(LOGO_URL),
-    width: 512,
-    height: 512,
-    caption: "OMNI",
-  },
-  image: { "@id": `${SITE_URL}/#logo` },
-  description:
-    "Empresa cubana del Parque Científico Tecnológico de La Habana que incorpora ciberseguridad e inteligencia artificial local dentro de la infraestructura de cada organización.",
-  slogan: "Ciberseguridad es Soberanía",
-  email: SITE_EMAIL,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "La Habana",
-    addressRegion: "La Habana",
-    addressCountry: "CU",
-  },
-  areaServed: [
-    { "@type": "Country", name: "Cuba" },
-    { "@type": "AdministrativeArea", name: "Latinoamérica y el Caribe" },
-    { "@type": "AdministrativeArea", name: "Internacional" },
-  ],
-  knowsAbout: [
-    "Ciberseguridad",
-    "Ciberseguridad asegurada",
-    "Ciberseguridad Cuba",
-    "Auditoría de seguridad en La Habana",
-    "Inteligencia artificial local",
-    "Soberanía tecnológica",
-    "Centro de operaciones de seguridad (SOC)",
-    "OSINT",
-    "Soporte nivel 3",
-    "Cumplimiento y auditoría de seguridad",
-  ],
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      contactType: "ventas y soporte",
-      email: SITE_EMAIL,
-      availableLanguage: ["Spanish", "English", "Portuguese"],
+export function organizationNode(lang: Lang): Record<string, unknown> {
+  return {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: "OMNI",
+    alternateName: ["OMNI Cuba", "OMNI Ciberseguridad e IA local"],
+    url: abs("/"),
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}/#logo`,
+      url: abs(LOGO_URL),
+      contentUrl: abs(LOGO_URL),
+      width: 512,
+      height: 512,
+      caption: "OMNI",
     },
-  ],
-  memberOf: [
-    { "@type": "Organization", name: "Parque Científico Tecnológico de La Habana" },
-    { "@type": "Organization", name: "AGESP" },
-  ],
-};
+    image: { "@id": `${SITE_URL}/#logo` },
+    description: ORG_DESCRIPTION[lang],
+    slogan: "Ciberseguridad es Soberanía",
+    email: SITE_EMAIL,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "La Habana",
+      addressRegion: "La Habana",
+      addressCountry: "CU",
+    },
+    areaServed: [
+      { "@type": "Country", name: "Cuba" },
+      { "@type": "AdministrativeArea", name: "Latinoamérica y el Caribe" },
+      { "@type": "AdministrativeArea", name: "Internacional" },
+    ],
+    knowsAbout: ORG_KNOWS_ABOUT[lang],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "ventas y soporte",
+        email: SITE_EMAIL,
+        availableLanguage: ["Spanish", "English", "Portuguese"],
+      },
+    ],
+    memberOf: [
+      { "@type": "Organization", name: "Parque Científico Tecnológico de La Habana" },
+    ],
+  };
+}
 
-export const WEBSITE_NODE: Record<string, unknown> = {
-  "@type": "WebSite",
-  "@id": WEBSITE_ID,
-  url: abs("/"),
-  name: "OMNI",
-  alternateName: "OMNI Ciberseguridad e IA local",
-  description: es.brand.footerText,
-  inLanguage: SITE_LANG,
-  publisher: { "@id": ORG_ID },
-};
+export function websiteNode(lang: Lang): Record<string, unknown> {
+  const dict = getDictionary(lang);
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: abs("/"),
+    name: "OMNI",
+    alternateName: "OMNI Ciberseguridad e IA local",
+    description: dict.brand.footerText,
+    inLanguage: IN_LANGUAGE[lang],
+    publisher: { "@id": ORG_ID },
+  };
+}
 
-export const GLOBAL_NODES = [ORGANIZATION_NODE, WEBSITE_NODE];
+export function globalNodes(lang: Lang) {
+  return [organizationNode(lang), websiteNode(lang)];
+}
 
 type WebPageInput = {
-  path: string;
   name: string;
   description: string;
   type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
@@ -154,15 +282,15 @@ type WebPageInput = {
   mainEntity?: Record<string, unknown>;
 };
 
-export function webPageNode({ path, name, description, type = "WebPage", image = OG_IMAGE.url, mainEntity }: WebPageInput) {
-  const url = abs(path);
+export function webPageNode(lang: Lang, key: RouteKey, { name, description, type = "WebPage", image = OG_IMAGE.url, mainEntity }: WebPageInput) {
+  const url = abs(localizedPath(lang, key));
   return {
     "@type": type,
     "@id": `${url}#webpage`,
     url,
     name,
     description,
-    inLanguage: SITE_LANG,
+    inLanguage: IN_LANGUAGE[lang],
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
@@ -173,16 +301,17 @@ export function webPageNode({ path, name, description, type = "WebPage", image =
   };
 }
 
-export function breadcrumbNode(items: { name: string; path: string }[]) {
-  const lastPath = items[items.length - 1]?.path ?? "/";
+export function breadcrumbNode(lang: Lang, items: { name: string; key: RouteKey }[]) {
+  const last = items[items.length - 1];
+  const lastUrl = abs(localizedPath(lang, last?.key ?? "home"));
   return {
     "@type": "BreadcrumbList",
-    "@id": `${abs(lastPath)}#breadcrumb`,
+    "@id": `${lastUrl}#breadcrumb`,
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: abs(item.path),
+      item: abs(localizedPath(lang, item.key)),
     })),
   };
 }
@@ -250,11 +379,14 @@ function offerNode({
   };
 }
 
-/** Full OMNI catalog (19 products + transversal services) as an OfferCatalog. */
-export function offerCatalogNode(path = "/servicios") {
-  const localProducts = es.products as Record<string, { short?: string; description?: string }>;
-  const localFields = es.fields as Record<string, { name?: string }>;
-  const localServices = es.servicesList as { name?: string; description?: string }[];
+/** Full OMNI catalog (19 products + transversal services) as a localized OfferCatalog. */
+export function offerCatalogNode(lang: Lang, catalogKey: RouteKey = "services") {
+  const dict = getDictionary(lang);
+  const localProducts = dict.products as Record<string, { short?: string; description?: string }>;
+  const localFields = dict.fields as Record<string, { name?: string }>;
+  const localServices = dict.servicesList as { name?: string; description?: string }[];
+  const servicesPath = localizedPath(lang, "services");
+  const servicesUrl = abs(servicesPath);
   const offers: Record<string, unknown>[] = [];
 
   for (const field of fields) {
@@ -266,7 +398,7 @@ export function offerCatalogNode(path = "/servicios") {
           name: p.name,
           description: lp.short ?? p.short,
           category,
-          url: `${SITE_URL}/servicios?campo=${p.field}&producto=${p.slug}`,
+          url: `${servicesUrl}?campo=${p.field}&producto=${p.slug}`,
           image: p.image,
           priceSource: priceAnchor(p),
         })
@@ -280,32 +412,35 @@ export function offerCatalogNode(path = "/servicios") {
       offerNode({
         name: ls.name ?? s.name,
         description: ls.description ?? s.description,
-        category: "Servicios transversales",
-        url: `${SITE_URL}/servicios#transversales`,
+        category: TRANSVERSAL_CATEGORY[lang],
+        url: `${servicesUrl}#transversales`,
         priceSource: s.price,
         unit: s.unit,
       })
     );
   });
 
+  const catalogUrl = abs(localizedPath(lang, catalogKey));
   return {
     "@type": "OfferCatalog",
-    "@id": `${abs(path)}#catalog`,
-    name: "Catálogo de soluciones y servicios OMNI",
-    url: abs(path),
+    "@id": `${catalogUrl}#catalog`,
+    name: CATALOG_NAME[lang],
+    url: catalogUrl,
     numberOfItems: offers.length,
     provider: { "@id": ORG_ID },
     itemListElement: offers,
   };
 }
 
-export function faqNode() {
-  const items = es.faq.items as { q: string; a: string }[];
+export function faqNode(lang: Lang) {
+  const dict = getDictionary(lang);
+  const items = dict.faq.items as { q: string; a: string }[];
+  const url = abs(localizedPath(lang, "faq"));
   return {
     "@type": "FAQPage",
-    "@id": `${abs("/faq")}#faq`,
-    url: abs("/faq"),
-    inLanguage: SITE_LANG,
+    "@id": `${url}#faq`,
+    url,
+    inLanguage: IN_LANGUAGE[lang],
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: items.map((item) => ({
       "@type": "Question",
@@ -315,15 +450,17 @@ export function faqNode() {
   };
 }
 
-export function newsListNode() {
-  const items = es.newsList as { slug: string; title: string; date: string; excerpt: string; tag: string }[];
+export function newsListNode(lang: Lang) {
+  const dict = getDictionary(lang);
+  const items = dict.newsList as { slug: string; title: string; date: string; excerpt: string; tag: string }[];
+  const base = abs(localizedPath(lang, "news"));
   return {
     "@type": "ItemList",
-    "@id": `${abs("/noticias")}#news`,
-    name: "Noticias OMNI",
+    "@id": `${base}#news`,
+    name: NEWS_LIST_NAME[lang],
     numberOfItems: items.length,
     itemListElement: items.map((n, i) => {
-      const url = `${SITE_URL}/noticias#${n.slug}`;
+      const url = `${base}#${n.slug}`;
       const image = newsCatalog.find((c) => c.slug === n.slug)?.image;
       return {
         "@type": "ListItem",
@@ -337,7 +474,7 @@ export function newsListNode() {
           articleSection: n.tag,
           datePublished: n.date,
           dateModified: n.date,
-          inLanguage: SITE_LANG,
+          inLanguage: IN_LANGUAGE[lang],
           ...(image ? { image: [image] } : {}),
           author: { "@id": ORG_ID },
           publisher: { "@id": ORG_ID },
@@ -348,15 +485,17 @@ export function newsListNode() {
   };
 }
 
-export function promosListNode() {
-  const items = es.promosList as { id: string; title: string; description: string; value: string; typeLabel?: string; type: string }[];
+export function promosListNode(lang: Lang) {
+  const dict = getDictionary(lang);
+  const items = dict.promosList as { id: string; title: string; description: string; value: string; typeLabel?: string; type: string }[];
+  const base = abs(localizedPath(lang, "promos"));
   return {
     "@type": "ItemList",
-    "@id": `${abs("/promociones")}#promos`,
-    name: "Promociones OMNI",
+    "@id": `${base}#promos`,
+    name: PROMOS_LIST_NAME[lang],
     numberOfItems: items.length,
     itemListElement: items.map((p, i) => {
-      const url = `${SITE_URL}/promociones#${p.id}`;
+      const url = `${base}#${p.id}`;
       return {
         "@type": "ListItem",
         position: i + 1,
@@ -375,4 +514,83 @@ export function promosListNode() {
       };
     }),
   };
+}
+
+/** Route-level JSON-LD graph (page + breadcrumbs + page-specific entities), fully localized. */
+export function routeJsonLd(lang: Lang, key: RouteKey): Record<string, unknown>[] {
+  if (key === "login") return [];
+  const meta = ROUTE_META[lang][key];
+  const names = ROUTE_NAMES[lang];
+  const crumbs =
+    key === "home"
+      ? [{ name: names.home, key: "home" as RouteKey }]
+      : [
+          { name: names.home, key: "home" as RouteKey },
+          { name: names[key], key },
+        ];
+  const breadcrumb = breadcrumbNode(lang, crumbs);
+
+  switch (key) {
+    case "home": {
+      const catalog = offerCatalogNode(lang, "home");
+      return [
+        webPageNode(lang, key, { name: meta.title, description: meta.description, mainEntity: { "@id": catalog["@id"] } }),
+        breadcrumb,
+        catalog,
+      ];
+    }
+    case "about":
+      return [webPageNode(lang, key, { name: meta.title, description: meta.description, type: "AboutPage" }), breadcrumb];
+    case "services": {
+      const catalog = offerCatalogNode(lang, "services");
+      return [
+        webPageNode(lang, key, {
+          name: meta.title,
+          description: meta.description,
+          type: "CollectionPage",
+          mainEntity: { "@id": catalog["@id"] },
+        }),
+        breadcrumb,
+        catalog,
+      ];
+    }
+    case "contact":
+      return [webPageNode(lang, key, { name: meta.title, description: meta.description, type: "ContactPage" }), breadcrumb];
+    case "news": {
+      const list = newsListNode(lang);
+      return [
+        webPageNode(lang, key, {
+          name: meta.title,
+          description: meta.description,
+          type: "CollectionPage",
+          mainEntity: { "@id": list["@id"] },
+        }),
+        breadcrumb,
+        list,
+      ];
+    }
+    case "promos": {
+      const list = promosListNode(lang);
+      return [
+        webPageNode(lang, key, {
+          name: meta.title,
+          description: meta.description,
+          type: "CollectionPage",
+          mainEntity: { "@id": list["@id"] },
+        }),
+        breadcrumb,
+        list,
+      ];
+    }
+    case "faq": {
+      const faq = faqNode(lang);
+      return [
+        webPageNode(lang, key, { name: meta.title, description: meta.description, mainEntity: { "@id": faq["@id"] } }),
+        breadcrumb,
+        faq,
+      ];
+    }
+    default:
+      return [];
+  }
 }

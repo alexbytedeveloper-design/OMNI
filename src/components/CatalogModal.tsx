@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "./LocalizedLink";
 import Img from "./Img";
 import { fields, priceAnchor, productsByField, type FieldId } from "../data/catalog";
 import { IconClose, IconChevronRight, IconMail, IconPin, FieldIcon } from "./Icons";

@@ -2,7 +2,6 @@
 import dynamic from "next/dynamic";
 import Img from "./Img";
 import { memo, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { fields } from "../data/catalog";
 import {
@@ -15,14 +14,19 @@ import {
   IconMail,
   IconPin,
 } from "./Icons";
-import { prefetchLocales, useI18n } from "../i18n/I18nProvider";
+import { useI18n } from "../i18n/I18nProvider";
 import { LANGS, LANG_LABELS, LANG_NAMES, type Lang } from "../i18n/config";
+import { localizedPath, routeFromPath, type RouteKey } from "../i18n/routes";
 import BackToTop from "./BackToTop";
+import LocalizedLink from "./LocalizedLink";
 import { navItems } from "./nav";
 
 // Heavy overlays are split into their own chunks and loaded on first interaction.
 const CatalogModal = dynamic(() => import("./CatalogModal"), { ssr: false });
 const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
+
+/** Canonical (Spanish) path for a logical route, rewritten per language by LocalizedLink. */
+const canonicalPath = (key: RouteKey) => localizedPath("es", key);
 
 const Brand = memo(function Brand() {
   return (
@@ -34,7 +38,8 @@ const Brand = memo(function Brand() {
 });
 
 const LangSwitcher = memo(function LangSwitcher() {
-  const { lang, setLang } = useI18n();
+  const { lang } = useI18n();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -58,6 +63,24 @@ const LangSwitcher = memo(function LangSwitcher() {
     };
   }, [open]);
 
+  const switchTo = (next: Lang) => {
+    if (next === lang) {
+      setOpen(false);
+      return;
+    }
+    try {
+      localStorage.setItem("omni-lang", next);
+    } catch {
+      /* Private mode or blocked storage: navigation still works. */
+    }
+    const current = routeFromPath(pathname || "/");
+    const suffix = `${window.location.search}${window.location.hash}`;
+    const target = current ? localizedPath(next, current.key, suffix) : localizedPath(next, "home");
+    setOpen(false);
+    // Each locale is its own root layout: use a document navigation so <html lang> and the dictionary swap atomically.
+    window.location.assign(target);
+  };
+
   return (
     <div className="lang" ref={ref}>
       <button
@@ -67,10 +90,7 @@ const LangSwitcher = memo(function LangSwitcher() {
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={LANG_NAMES[lang]}
-        onClick={() => {
-          if (!open) prefetchLocales();
-          setOpen((v) => !v);
-        }}
+        onClick={() => setOpen((v) => !v)}
       >
         <IconGlobe size={17} />
         <span>{LANG_LABELS[lang]}</span>
@@ -85,11 +105,7 @@ const LangSwitcher = memo(function LangSwitcher() {
               role="option"
               aria-selected={l === lang}
               className={`lang-option ${l === lang ? "is-active" : ""}`}
-              onClick={() => {
-                setLang(l as Lang);
-                setOpen(false);
-                btnRef.current?.focus();
-              }}
+              onClick={() => switchTo(l)}
             >
               <span>{LANG_NAMES[l]}</span>
               <small>{LANG_LABELS[l]}</small>
@@ -132,21 +148,21 @@ const Footer = memo(function Footer() {
           <nav aria-label={t("nav.navigation")}>
             <div className="footer-col-title">{t("nav.navigation")}</div>
             {navItems.map((item) => (
-              <Link key={item.to} href={item.to} className="footer-link">
-                {t(item.key)}
-              </Link>
+              <LocalizedLink key={item.key} href={canonicalPath(item.key)} className="footer-link">
+                {t(item.labelKey)}
+              </LocalizedLink>
             ))}
-            <Link href="/login" className="footer-link">
+            <LocalizedLink href="/login" className="footer-link">
               {t("nav.login")}
-            </Link>
+            </LocalizedLink>
           </nav>
 
           <nav aria-label={t("nav.services")}>
             <div className="footer-col-title">{t("nav.services")}</div>
             {fields.map((f) => (
-              <Link key={f.id} href={`/servicios?campo=${f.id}`} className="footer-link">
+              <LocalizedLink key={f.id} href={`/servicios?campo=${f.id}`} className="footer-link">
                 {(d as any).fields?.[f.id]?.name ?? f.name}
-              </Link>
+              </LocalizedLink>
             ))}
           </nav>
 
@@ -183,16 +199,19 @@ const Footer = memo(function Footer() {
 });
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
-  const { t } = useI18n();
-  const path = usePathname();
+  const { t, lang } = useI18n();
+  const pathname = usePathname();
   const router = useRouter();
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const current = pathname ? routeFromPath(pathname) : null;
+  const activeKey = current?.key;
+
   useEffect(() => {
     setCatalogOpen(false);
     setMenuOpen(false);
-  }, [path]);
+  }, [pathname]);
 
   return (
     <div className="shell">
@@ -207,28 +226,31 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               className="icon-btn back-btn"
               onClick={() => {
                 if (window.history.length > 1) router.back();
-                else router.push("/");
+                else router.push(localizedPath(lang, "home"));
               }}
               aria-label={t("common.back")}
             >
               <IconArrowLeft size={18} />
             </button>
-            <Link href="/" aria-label="OMNI — Inicio" className="brand-link">
+            <LocalizedLink href="/" aria-label={`OMNI — ${t("nav.home")}`} className="brand-link">
               <Brand />
-            </Link>
+            </LocalizedLink>
           </div>
 
           <nav className="nav" aria-label={t("nav.navigation")}>
-            {navItems.map((item) => (
-              <Link
-                key={item.to}
-                href={item.to}
-                className={`nav-link ${path === item.to ? "is-active" : ""}`}
-                aria-current={path === item.to ? "page" : undefined}
-              >
-                {t(item.key)}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const active = activeKey === item.key;
+              return (
+                <LocalizedLink
+                  key={item.key}
+                  href={canonicalPath(item.key)}
+                  className={`nav-link ${active ? "is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {t(item.labelKey)}
+                </LocalizedLink>
+              );
+            })}
           </nav>
 
           <div className="header-actions">
@@ -254,10 +276,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               <span className="icon-btn-label">{t("nav.catalog")}</span>
             </button>
             <LangSwitcher />
-            <Link href="/login" className="icon-btn icon-btn--accent" aria-label={t("nav.access")}>
+            <LocalizedLink href="/login" className="icon-btn icon-btn--accent" aria-label={t("nav.access")}>
               <IconLock size={16} />
               <span className="icon-btn-label">{t("nav.access")}</span>
-            </Link>
+            </LocalizedLink>
           </div>
         </div>
       </header>
@@ -268,7 +290,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
       <Footer />
       {catalogOpen && <CatalogModal onClose={() => setCatalogOpen(false)} />}
-      {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} path={path} />}
+      {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} path={pathname || "/"} />}
       <BackToTop />
     </div>
   );

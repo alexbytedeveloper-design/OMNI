@@ -24,7 +24,7 @@
     "sub": "Soluções com IA local Parque Científico e Tecnológico de Havana",
     "location": "Havana, Cuba",
     "park": "Parque Científico e Tecnológico de Havana",
-    "alliance": "Aliança com a AGESP",
+    "alliance": "Aliança com parceiros",
     "support": "Suporte nível 3 Sistemas licenciados",
     "footerText": "Empresa cubana do Parque Científico e Tecnológico de Havana. Incorporamos cibersegurança e IA local dentro da infraestrutura de cada organização, sem retirar os seus dados da rede.",
     "rights": "Todos os direitos reservados.",
@@ -92,11 +92,9 @@
     "whyKicker": "Porquê a OMNI",
     "whyTitleA": "Confiança construída com ",
     "whyTitleB": "princípios claros",
-    "whyLead": "Somos um projeto científico do Parque Científico e Tecnológico de Havana, em aliança com a AGESP. Trabalhamos para fortalecer a cibersegurança e a soberania tecnológica.",
+    "whyLead": "Somos um projeto científico do Parque Científico e Tecnológico de Havana. Juntamente com os nossos parceiros, trabalhamos para fortalecer a cibersegurança e a soberania tecnológica.",
     "alliancePark": "Parque Científico e Tecnológico de Havana",
     "allianceParkText": "Incubados e desenvolvidos no principal polo científico de Cuba.",
-    "allianceAgesp": "Aliança com a AGESP",
-    "allianceAgespText": "Uma aliança para levar soluções licenciadas e suporte real a cada organização.",
     "commitments": "Compromissos da OMNI",
     "newsKicker": "Atualidade e promoções",
     "newsTitleA": "Novidades do ecossistema ",
@@ -107,7 +105,37 @@
     "finalTitle": "Leve a cibersegurança para a sua infraestrutura",
     "finalLead": "Diga-nos o que precisa. Avaliamos o seu caso e propomos a solução OMNI adequada, com implementação local e suporte nível 3.",
     "finalPrimary": "Falar com a OMNI",
-    "finalSecondary": "Explorar serviços"
+    "finalSecondary": "Explorar serviços",
+    "alliancePartners": "Aliança com parceiros",
+    "alliancePartnersText": "Uma rede de parceiros para levar soluções licenciadas e suporte real a cada organização.",
+    "partnersLabel": "Rede de parceiros",
+    "partnersNote": "Alianças para implementar, licenciar e acompanhar cada solução.",
+    "partnersLoop": [
+      {
+        "name": "Parceiro tecnológico",
+        "role": "Integração e infraestrutura"
+      },
+      {
+        "name": "Parceiro de licenciamento",
+        "role": "Software e suporte nível 3"
+      },
+      {
+        "name": "Parceiro de implantação",
+        "role": "Implantação on-premise"
+      },
+      {
+        "name": "Parceiro de consultoria",
+        "role": "Conformidade e gestão de riscos"
+      },
+      {
+        "name": "Parceiro de formação",
+        "role": "Capacitação especializada"
+      },
+      {
+        "name": "Parceiro de suporte",
+        "role": "Acompanhamento contínuo"
+      }
+    ]
   },
   "services": {
     "heroKicker": "Serviços OMNI",
@@ -146,7 +174,7 @@
     "whoTitle": "Somos a OMNI",
     "p1": "A OMNI é uma empresa cubana incubada no Parque Científico e Tecnológico de Havana, focada em melhorar a eficiência nacional através do fortalecimento da cibersegurança e da inteligência artificial.",
     "p2": "Não vendemos infraestrutura. Incorporamos as nossas soluções diretamente dentro da infraestrutura do cliente, para que mantenha o controlo dos seus dados e operações.",
-    "p3": "Trabalhamos em aliança com a AGESP. Todos os nossos sistemas são licenciados e contam com suporte nível 3. Além disso, realizamos adaptações em função das necessidades próprias de cada organização.",
+    "p3": "Trabalhamos em conjunto com os nossos parceiros. Todos os nossos sistemas são licenciados e contam com suporte nível 3. Além disso, realizamos adaptações em função das necessidades próprias de cada organização.",
     "point1": "IA local",
     "point1Text": "Os modelos são executados dentro da sua rede.",
     "point2": "Suporte nível 3",
@@ -160,12 +188,12 @@
     "noteTitle": "Cibersegurança é Soberania",
     "noteText": "Acreditamos que proteger a infraestrutura de uma organização é também proteger a sua autonomia.",
     "partnersKicker": "Onde nasce a OMNI",
-    "partnersTitle": "Apoio científico e uma aliança real",
-    "partnersLead": "Um projeto científico com apoio institucional e uma aliança comercial sólida.",
+    "partnersTitle": "Apoio científico e aliança com parceiros",
+    "partnersLead": "Um projeto científico com apoio institucional e uma rede de parceiros comerciais.",
     "partnerPark": "Parque Científico e Tecnológico de Havana",
     "partnerParkText": "Incubação, investigação e desenvolvimento no principal polo científico de Cuba.",
-    "partnerAgesp": "AGESP",
-    "partnerAgespText": "Aliança comercial para implementação, licenciamento e acompanhamento."
+    "partnerNetwork": "Rede de parceiros",
+    "partnerNetworkText": "Aliança comercial para implementação, licenciamento e acompanhamento."
   },
   "contact": {
     "heroKicker": "Contacto",
@@ -240,12 +268,12 @@
     "confirm": "Confirmar palavra-passe",
     "enter": "Entrar",
     "createBtn": "Criar conta",
-    "note": "Demonstração funcional sem base de dados: a conta é guardada cifrada neste navegador.",
+    "note": "Sessão protegida com cookie assinado. A conta demo é guardada no servidor da demonstração.",
     "errRequired": "Preencha todos os campos obrigatórios.",
     "errEmail": "Escreva um correio válido.",
     "errPassword": "A palavra-passe deve ter pelo menos 8 caracteres.",
     "errMatch": "As palavras-passe não coincidem.",
-    "errExists": "Já existe uma conta com este correio neste navegador.",
+    "errExists": "Já existe uma conta com este correio.",
     "errCredentials": "Correio ou palavra-passe incorretos.",
     "okRegister": "Conta criada. Já pode iniciar sessão.",
     "sessionTitle": "Sessão iniciada",
@@ -254,7 +282,9 @@
     "signedAs": "Sessão de",
     "benefits1": "Licenças e renovações",
     "benefits2": "Documentação técnica",
-    "benefits3": "Suporte nível 3"
+    "benefits3": "Suporte nível 3",
+    "errRate": "Demasiadas tentativas. Aguarde alguns minutos e tente novamente.",
+    "errServer": "Não foi possível concluir o pedido. Tente novamente."
   },
   "faq": {
     "heroKicker": "FAQ",

@@ -4,11 +4,13 @@ import Img from "./Img";
 import { IconClose, IconMail, IconPin } from "./Icons";
 import { navItems } from "./nav";
 import { useI18n } from "../i18n/I18nProvider";
+import { localizedPath, routeFromPath } from "../i18n/routes";
 import { useModal } from "../hooks/useModal";
 
 export default function MobileMenu({ onClose, path }: { onClose: () => void; path: string }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const panelRef = useModal(true, onClose);
+  const activeKey = routeFromPath(path)?.key;
 
   return (
     <div className="modal-shell">
@@ -38,18 +40,25 @@ export default function MobileMenu({ onClose, path }: { onClose: () => void; pat
         </div>
         <div className="modal-body">
           <nav className="mobile-nav" aria-label={t("nav.navigation")}>
-            {navItems.map((item) => (
-              <Link
-                key={item.to}
-                href={item.to}
-                onClick={onClose}
-                className={`mobile-nav-link ${path === item.to ? "is-active" : ""}`}
-                aria-current={path === item.to ? "page" : undefined}
-              >
-                {t(item.key)}
-              </Link>
-            ))}
-            <Link href="/login" onClick={onClose} className="mobile-nav-link mobile-nav-link--accent">
+            {navItems.map((item) => {
+              const active = activeKey === item.key;
+              return (
+                <Link
+                  key={item.key}
+                  href={localizedPath(lang, item.key)}
+                  onClick={onClose}
+                  className={`mobile-nav-link ${active ? "is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {t(item.labelKey)}
+                </Link>
+              );
+            })}
+            <Link
+              href={localizedPath(lang, "login")}
+              onClick={onClose}
+              className="mobile-nav-link mobile-nav-link--accent"
+            >
               {t("nav.login")}
             </Link>
           </nav>
