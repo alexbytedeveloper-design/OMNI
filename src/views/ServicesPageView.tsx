@@ -2,6 +2,7 @@
 import Img from "../components/Img";
 import { Suspense } from "react";
 import ServicesView from "../components/ServicesView";
+import { products } from "../data/catalog";
 import { useI18n } from "../i18n/I18nProvider";
 
 function Fallback() {
@@ -39,7 +40,7 @@ export default function Page() {
               <span>{t("home.statFields")}</span>
             </div>
             <div className="page-hero-stat">
-              <b>19</b>
+              <b>{products.length}</b>
               <span>{t("home.statSolutions")}</span>
             </div>
             <div className="page-hero-stat">

@@ -47,7 +47,7 @@ export const ROUTE_META: Record<Lang, Record<RouteKey, RouteMeta>> = {
     services: {
       title: "Servicios de ciberseguridad en Cuba e IA local | OMNI",
       description:
-        "Catálogo OMNI con 19 soluciones de ciberseguridad asegurada, IA local, auditoría de seguridad en La Habana, SOC, backup y soporte nivel 3.",
+        "Catálogo OMNI con 26 soluciones de ciberseguridad asegurada, IA local, auditoría de seguridad en La Habana, SOC, backup y soporte nivel 3.",
       keywords: [
         "servicios de ciberseguridad Cuba",
         "ciberseguridad asegurada",
@@ -170,7 +170,7 @@ export const ROUTE_META: Record<Lang, Record<RouteKey, RouteMeta>> = {
     services: {
       title: "Cybersecurity services in Cuba and local AI | OMNI",
       description:
-        "OMNI catalogue with 19 assured cybersecurity solutions, local AI, security audit in Havana, SOC, backup and level 3 support.",
+        "OMNI catalogue with 26 assured cybersecurity solutions, local AI, security audit in Havana, SOC, backup and level 3 support.",
       keywords: [
         "cybersecurity services Cuba",
         "assured cybersecurity",
@@ -293,7 +293,7 @@ export const ROUTE_META: Record<Lang, Record<RouteKey, RouteMeta>> = {
     services: {
       title: "Serviços de cibersegurança em Cuba e IA local | OMNI",
       description:
-        "Catálogo OMNI com 19 soluções de cibersegurança assegurada, IA local, auditoria de segurança em Havana, SOC, backup e suporte nível 3.",
+        "Catálogo OMNI com 26 soluções de cibersegurança assegurada, IA local, auditoria de segurança em Havana, SOC, backup e suporte nível 3.",
       keywords: [
         "serviços de cibersegurança Cuba",
         "cibersegurança assegurada",
@@ -416,7 +416,7 @@ export const ROUTE_META: Record<Lang, Record<RouteKey, RouteMeta>> = {
     services: {
       title: "Serviços de cibersegurança em Cuba e IA local | OMNI",
       description:
-        "Catálogo OMNI com 19 soluções de cibersegurança assegurada, IA local, auditoria de segurança em Havana, SOC, backup e suporte nível 3.",
+        "Catálogo OMNI com 26 soluções de cibersegurança assegurada, IA local, auditoria de segurança em Havana, SOC, backup e suporte nível 3.",
       keywords: [
         "serviços de cibersegurança Cuba",
         "cibersegurança assegurada",

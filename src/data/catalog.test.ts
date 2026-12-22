@@ -27,8 +27,8 @@ describe("catalog data", () => {
     }
   });
 
-  it("has 19 products with unique slugs", () => {
-    expect(products).toHaveLength(19);
+  it("has 26 products with unique slugs", () => {
+    expect(products).toHaveLength(26);
     const slugs = products.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
@@ -55,22 +55,37 @@ describe("catalog data", () => {
     }
   });
 
-  it("productsByField returns only products for that field and covers all products", () => {
+  it("productsByField returns only products for that field and covers every product at least once", () => {
     const all: string[] = [];
     for (const f of fields) {
       const list = productsByField(f.id as FieldId);
       expect(list.length).toBeGreaterThan(0);
       for (const p of list) {
-        expect(p.field).toBe(f.id);
+        expect(p.field === f.id || p.fields?.includes(f.id)).toBe(true);
         all.push(p.slug);
       }
     }
-    expect(all.sort()).toEqual(products.map((p) => p.slug).sort());
+    expect(new Set(all)).toEqual(new Set(products.map((p) => p.slug)));
+    // Shared product appears in both fields without duplicating the catalog entry.
+    expect(productsByField("empresarial").some((p) => p.slug === "omni-echotranscribe")).toBe(true);
+    expect(productsByField("sociedad").some((p) => p.slug === "omni-echotranscribe")).toBe(true);
+    expect(products.filter((p) => p.slug === "omni-echotranscribe")).toHaveLength(1);
   });
 
   it("getProduct finds by slug and returns undefined for unknown", () => {
-    expect(getProduct("omni-socia-empresa")?.name).toBe("Omni-SocIA Empresa");
+    expect(getProduct("omni-socia-empresa")?.name).toBe("Omni-SocIA v2.0");
+    expect(getProduct("omni-socia-for-business")?.name).toBe("Omni-SocIA v2.0 for Business");
+    expect(getProduct("omni-osint-el-vigilante")?.name).toBe("El_Vigilante");
+    expect(getProduct("omni-scholl")?.name).toBe("omni-scholl");
     expect(getProduct("no-existe")).toBeUndefined();
+  });
+
+  it("new products without published prices resolve to Consultar", () => {
+    for (const slug of ["omni-audit", "omni-authgw", "omni-cctv", "omni-count", "omni-echotranscribe", "omni-lic", "omni-secaas"]) {
+      const p = getProduct(slug);
+      expect(p, slug).toBeDefined();
+      expect(priceAnchor(p!)).toBe("Consultar");
+    }
   });
 
   it("priceAnchor prefers monthly license, then deployment, then fallback", () => {

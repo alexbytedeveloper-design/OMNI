@@ -76,7 +76,7 @@ export default function CatalogModal({ onClose }: { onClose: () => void }) {
               const list = productsByField(f.id);
               return (
                 <div
-                  className={`catalog-field ${active === f.id ? "is-active" : ""}`}
+                  className={`catalog-field ${active === f.id ? "is-active" : ""} ${list.length > 9 ? "catalog-field--wide" : ""}`}
                   key={f.id}
                   id={`catalog-panel-${f.id}`}
                   role="region"
@@ -97,7 +97,7 @@ export default function CatalogModal({ onClose }: { onClose: () => void }) {
                     {list.map((p) => (
                       <Link
                         key={p.slug}
-                        href={`/servicios?campo=${p.field}&producto=${p.slug}`}
+                        href={`/servicios?campo=${f.id}&producto=${p.slug}`}
                         onClick={onClose}
                         className="catalog-link"
                       >

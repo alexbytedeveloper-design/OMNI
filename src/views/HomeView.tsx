@@ -88,7 +88,7 @@ export default function Page() {
                   <span className="eco-stat-l">{t("home.statFields")}</span>
                 </div>
                 <div className="eco-stat">
-                  <span className="eco-stat-n">19</span>
+                  <span className="eco-stat-n">{products.length}</span>
                   <span className="eco-stat-l">{t("home.statSolutions")}</span>
                 </div>
                 <div className="eco-stat">

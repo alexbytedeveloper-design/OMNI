@@ -54,7 +54,7 @@
     "ctaSecondary": "About OMNI",
     "ecoLabel": "OMNI Ecosystem",
     "ecoTitle": "One platform, inside your network",
-    "ecoText": "Four fields of action and nineteen solutions installed where you already operate. No new infrastructure, no data leaving your organisation.",
+    "ecoText": "Four fields of action and twenty-six solutions installed where you already operate. No new infrastructure, no data leaving your organisation.",
     "ecoFoot": "We do not sell infrastructure. We embed our solutions inside the one you already have.",
     "statFields": "Fields",
     "statSolutions": "Solutions",
@@ -141,7 +141,7 @@
     "heroKicker": "OMNI Services",
     "heroTitleA": "Solutions that become part of ",
     "heroTitleB": "your infrastructure",
-    "heroLead": "Four fields, nineteen solutions. Local AI, level 3 support and licensed systems. Choose a field to explore its services.",
+    "heroLead": "Four fields, twenty-six solutions. Local AI, level 3 support and licensed systems. Choose a field to explore its services.",
     "fieldsKicker": "Fields of action",
     "fieldsTitleA": "Choose a field to see its ",
     "fieldsTitleB": "services",
@@ -366,346 +366,536 @@
   "products": {
     "omni-socia-empresa": {
       "tag": "SOC per device",
-      "short": "An all-in-one security center to monitor, detect, and respond to threats in your company.",
-      "description": "Omni-SocIA Empresa brings the key tools of a security operations center (SOC) into a single screen: monitoring, endpoint detection, web protection, access control, and automated response. Local AI analyzes what happens and recommends concrete actions to mitigate each incident. It is installed inside your infrastructure and your data never leaves your organization. Includes Honey-Omni-AI to improve system learning.",
-      "idealFor": "Companies that need to monitor their network and devices from one place, with local AI assistance.",
+      "short": "Centralises security monitoring, detection and response in a single console with local AI.",
+      "description": "Omni-SocIA v2.0 is a security operations platform that brings together perimeter, network, endpoint and application events and turns them into prioritized alerts and manageable cases. It covers the full incident lifecycle: detection, correlation, triage, escalation, assisted response and closure with evidence. It includes asset inventory, vulnerability tracking, external connection control and configurable recommendations with human validation. It deploys inside your infrastructure with MFA TOTP, SSO OIDC, role-based permissions for ingestion and analysis, alert deduplication, high availability, TLS with Caddy and encrypted backups. It includes Honey-Omni-AI to enrich early detection.",
+      "idealFor": "Companies that need to run security with discipline, traceability and coordinated response from a single console.",
       "includes": [
-        "Unified security console",
-        "Local AI that recommends actions",
-        "Integration with Honey-Omni-AI",
-        "Chained audit log",
-        "Deployment in your infrastructure"
+        "Detection, correlation, triage and assisted response",
+        "Asset inventory and vulnerability tracking",
+        "MFA TOTP and SSO OIDC",
+        "Role-based permissions for ingestion and analysis",
+        "Alert deduplication and manageable cases",
+        "SQL store with safe migrations",
+        "High availability, TLS with Caddy and encrypted backups",
+        "Honey-Omni-AI integration"
       ]
     },
     "omni-socia-for-business": {
       "tag": "SOC per device",
-      "short": "The advanced version of SocIA for large organizations with multiple sites and critical assets.",
-      "description": "Omni-SocIA for Business takes everything from the Empresa version to a higher level. Designed for large organizations with multiple sites and critical equipment. It adds enterprise controls, configurable strict startup without a license, runtime integrity verification, and advanced auditing. It keeps local deployment and full data sovereignty. Includes Honey-Omni-AI and AI recommendations for every incident.",
-      "idealFor": "Large organizations, operators, and entities with multiple sites or critical infrastructure.",
+      "short": "The advanced edition of SocIA v2.0 for large organisations with multiple sites and critical assets.",
+      "description": "Omni-SocIA v2.0 for Business takes the capabilities of the base edition to larger-scale environments. It adds enterprise controls, configurable strict startup without a license, runtime integrity verification and advanced auditing. It keeps local deployment, full data sovereignty and the v2.0 improvements: MFA TOTP, SSO OIDC, role-based permissions, alert deduplication, high availability and encrypted backups. It includes Honey-Omni-AI and AI recommendations with human validation for every incident.",
+      "idealFor": "Large organisations, operators and entities with multiple sites or critical infrastructure.",
       "includes": [
-        "Everything in SocIA Empresa",
-        "Enterprise role controls",
-        "Runtime integrity",
-        "Advanced auditing",
-        "Multi-site and critical assets"
+        "Everything in Omni-SocIA v2.0",
+        "Enterprise role-based controls",
+        "Configurable strict startup without a license",
+        "Runtime integrity verification",
+        "Advanced auditing and action traceability",
+        "Multi-site and critical assets",
+        "High availability and encrypted backups",
+        "Honey-Omni-AI integration"
       ]
     },
     "omni-osint-el-vigilante": {
-      "tag": "Intelligence per analysis",
-      "short": "Searches and organizes public information about people, emails, or domains in a single report.",
-      "description": "El Vigilante is an open-source intelligence (OSINT) platform. You provide a target (email, phone, person, or domain) and the system gathers public information, connects it in a visual graph, and generates a forensic report ready for review. It has 34 search engines, up to 20 advanced queries, and downloads with signed evidence (SHA-256 hash). It runs with local models and always leaves the final decision to the human analyst.",
-      "idealFor": "Security teams and analysts who need to investigate public information with traceability.",
+      "tag": "Intelligence by analysis",
+      "short": "Turns a single data point into a complete, traceable OSINT investigation ready to present.",
+      "description": "El_Vigilante is a unified open-source intelligence (OSINT) platform that starts an investigation from a name, email, phone, domain, username or image. It detects the entity type and recursively orchestrates the right search and collection engines up to the configured depth, connecting findings without duplicates in a knowledge graph. It manages cases, organisations, users, history and query batches with status tracking. Findings are classified by severity, keep an integrity fingerprint and are documented in verification reports exportable to PDF, DOC, CSV, MD and ZIP. It runs entirely on-premise to protect investigation confidentiality.",
+      "idealFor": "Security teams, analysts and fraud prevention areas that need to research public information with evidentiary rigour.",
       "includes": [
-        "34 analysis engines",
-        "Visual relationship graph",
-        "6-section report",
-        "Evidence with SHA-256 hash",
-        "Local models, no cloud"
+        "Automatic entity type detection",
+        "34 search engines and recursive queries",
+        "Visual graph of relationships and findings",
+        "Case, organisation and batch management",
+        "Severity classification with integrity fingerprint",
+        "Verification reports with evidence and conclusion",
+        "Export to PDF, DOC, CSV, MD and ZIP",
+        "Local operation in a single container"
       ]
     },
     "honey-omni-ai": {
       "tag": "Honeypots per unit",
-      "short": "Smart decoys that attract attackers to detect them and learn from their movements.",
-      "description": "Honey-Omni-AI deploys honeypots: decoy systems that look real to attract malicious activity. When an attacker falls into the trap, the system records what they do and uses AI to classify and correlate events. This helps you detect threats before they reach your real systems. It is operated under your control and integrates with Omni-SocIA to improve its learning.",
-      "idealFor": "Organizations that want to detect attacks early and study threat behavior.",
+      "short": "Attracts real attackers with credible decoys and turns their activity into useful defensive intelligence.",
+      "description": "Honey-Omni-AI is a cyber deception platform that deploys decoys to simulate credible services and assets, record attacker behaviour and display it in a central console. It observes techniques, tried credentials, executed commands and reconnaissance movements before they impact production systems. It includes trap ports, IT, network and IoT decoys, analysis by attacker, protocol, port and action type, and origin enrichment with reputation data. It supports secure listening with optional TLS, IOC export, web notifications with a retry queue, health checks, Prometheus metrics and UDP traffic rate limiting. It runs in a hardened container without administrator privileges and integrates with Omni-SocIA.",
+      "idealFor": "Organisations that want to get ahead of attackers, detect early reconnaissance and strengthen response capability without exposing production systems.",
       "includes": [
-        "Deployable honeypots",
-        "AI event classification",
-        "Malicious activity correlation",
-        "Integration with SocIA",
-        "Full client control"
+        "Decoys for IT, network and IoT services",
+        "Secure listening with optional TLS",
+        "Analysis by attacker, protocol and action",
+        "Indicator of compromise (IOC) export",
+        "Web notifications with retry queue",
+        "Health check and Prometheus metrics",
+        "UDP traffic rate limiting",
+        "Hardened container without administrator privileges"
       ]
     },
     "look-omni-ai": {
-      "tag": "Pentesting per analysis",
-      "short": "Reviews your network like an authorized attacker would and delivers a risk report.",
-      "description": "Look-Omni-AI is a web platform for security testing (pentesting) of local networks and exposed surfaces. It discovers connected devices, detects known vulnerabilities (CVEs), prioritizes them by risk, and generates clear plans and reports. It operates inside your environment and limits outbound queries, keeping control in your hands.",
-      "idealFor": "Technical teams that need to assess network security without exposing data to third parties.",
+      "tag": "Pentesting by analysis",
+      "short": "Maps the local network and prioritises vulnerabilities in a visual view to decide authorised pentesting actions.",
+      "description": "Look-Omni-AI is a web tool for authorised penetration testing focused on discovering and understanding the exposure surface inside a local network. It scans reachable devices and presents the information in an interactive diagram with IP, MAC, vendor, estimated system, device type, open ports, detected services and associated vulnerabilities. It incorporates reference methodologies such as PTES, OWASP WSTG, NIST SP 800-115 and MITRE ATT&CK. It generates post-exploitation plans and documentation without executing remote actions, making it easier to prepare audits and communicate findings to non-technical profiles. It operates inside your environment and limits outbound queries.",
+      "idealFor": "Technical teams that need to assess their network security and organise pentesting work without exposing data to third parties.",
       "includes": [
-        "Automatic asset inventory",
-        "Vulnerability detection (CVEs)",
-        "Remediation plans",
-        "Risk reports",
+        "Scanning of reachable devices",
+        "Interactive diagram of assets and relationships",
+        "Inventory with IP, MAC, vendor and estimated system",
+        "Open ports, services and vulnerabilities (CVEs)",
+        "PTES, OWASP WSTG, NIST SP 800-115 and MITRE ATT&CK methodologies",
+        "Post-exploitation plans and documentation",
+        "Risk reports without remote actions",
         "Controlled local operation"
       ]
     },
     "omni-webprotections": {
       "tag": "WAF / Anti-DDoS per app",
-      "short": "Protects your websites and web apps against attacks, bots, and malicious traffic.",
-      "description": "Omni-WebProtections is a managed shield for web applications. It combines a web application firewall (WAF), Anti-DDoS protection, bot control, and smart rules. It includes a panel to manage multiple sites, view metrics, and receive alerts. It adapts to the client's infrastructure and can work with Cloudflare on its free plan.",
-      "idealFor": "Organizations that publish websites or web apps and need to protect them without complexity.",
+      "short": "Protects websites and applications with managed defence that stays available even if filtering fails.",
+      "description": "Omni-WebProtections is a managed web protection platform for SMEs and managed service providers. It combines a web application firewall (WAF), anti-DDoS mitigation, anti-bot control, CrowdSec and Cloudflare, operating exclusively on free tiers to lower the entry barrier. It can be deployed on a VPS, own infrastructure or cloud, and offers operating modes according to available resources. It includes observability with metrics and logs, protection policies and a key rule: fail-open, so the website remains available if a filtering component fails. A multi-site panel lets you manage several sites, view metrics and receive alerts.",
+      "idealFor": "SMEs and organisations that publish websites or web applications and need professional protection without high costs or downtime risk.",
       "includes": [
-        "WAF and Anti-DDoS",
-        "Anti-bot control",
-        "Multi-site panel",
-        "Metrics and observability",
-        "Automatic blocking rules"
+        "WAF, anti-DDoS and anti-bot control",
+        "CrowdSec and Cloudflare integration",
+        "Operation on free tiers",
+        "Fail-open when filtering fails",
+        "Multi-site panel with metrics and logs",
+        "Protection policies and alerts",
+        "Automatic blocking rules",
+        "Deployment on VPS, own infrastructure or cloud"
       ]
     },
     "omni-clearmail": {
       "tag": "Email per mailbox",
-      "short": "Filters dangerous emails, centralizes quarantine, and gives visibility to the security team.",
-      "description": "Omni-ClearMail protects your organization's email. It analyzes messages with multiple engines, detects phishing and malware, and quarantines suspicious items. It offers dashboards, reports, and chained auditing so nothing goes unnoticed. It is installed on your network and connects with gateways such as KSMG, with role-based access control.",
-      "idealFor": "Companies that need to control corporate email and reduce phishing risk.",
+      "short": "Centralises email security and decides for every message whether to deliver, isolate or block it with auditable evidence.",
+      "description": "Omni-ClearMail is an email governance and intelligent filtering platform that runs inside the customer's infrastructure. It analyses every inbound and outbound message with YARA rules, a local machine learning model, ClamAV, sandbox analysis, static attachment inspection and SPF, DKIM, DMARC and KSMG validation, and issues an explainable verdict: deliver, quarantine or block. It automatically detects child servers from headers and internal addresses, and offers a per-server dashboard with a consolidated view and filterable export to CSV or JSON. It includes centralized quarantine with per-engine evidence, controlled release, attachment sanitisation, per-mailbox reports and daily or monthly reports. Its tools update in place with backup and rollback, the Windows installer validates the license and .env file, and OMNI-Lic licensing works offline with Ed25519 signatures.",
+      "idealFor": "Companies that need to control corporate email, reduce phishing and fraud, and prove every decision with auditable evidence.",
       "includes": [
-        "Multi-engine email analysis",
-        "Centralized quarantine",
-        "Reports and auditing",
-        "Role-based access control",
-        "Integration with email gateways"
+        "Multi-engine analysis with YARA rules, local AI and ClamAV",
+        "SPF, DKIM, DMARC and KSMG validation",
+        "Explainable verdict: deliver, isolate or block",
+        "Child servers detected automatically",
+        "Per-server dashboard with consolidated view",
+        "Filterable export in CSV and JSON",
+        "Centralized quarantine and controlled release",
+        "In-place updates, Windows installer and OMNI-Lic license"
       ]
     },
     "omni-traze": {
       "tag": "Cybersecurity trace analysis",
-      "short": "Analyzes logs and traces with local AI to reconstruct what happened during an incident.",
-      "description": "Omni-Traze is a trace analyzer with local AI. It receives log files, folders, or live streams and normalizes, tags, and analyzes them in the background. It lets you ask natural-language questions (RAG chat) about what happened and generates reports in Markdown, JSON, HTML, or PDF. Ideal for internal investigations and event reconstruction.",
-      "idealFor": "Teams that need to understand incidents by reviewing logs and technical evidence.",
+      "short": "Centralises operational security traceability in TraceLens to follow evidence and actions in one place.",
+      "description": "Omni-Traze is an ecosystem module designed to centralise operational security traceability under the TraceLens component. It brings records, evidence and actions into a common structure that makes it easier to follow, query and control what happened. Its base includes the service, deployment configuration and storage preparation so you can build on a defined technical structure. It answers what happened, when it happened and what was done about it with a verifiable sequence. It also analyzes traces with local AI, supports natural language queries (RAG chat) and generates reports in Markdown, JSON, HTML or PDF.",
+      "idealFor": "Teams that need to coordinate response, analyze incidents and prepare audit evidence with verifiable traceability.",
       "includes": [
-        "Log and trace ingestion",
-        "Local AI analysis",
-        "Chat to query evidence (RAG)",
-        "Reports in multiple formats",
-        "Metrics dashboard"
+        "Operational traceability under TraceLens",
+        "Unified record of events, evidence and actions",
+        "Verifiable sequence of what happened",
+        "Trace analysis with local AI",
+        "RAG chat to query evidence",
+        "Reports in Markdown, JSON, HTML and PDF",
+        "Metrics panel",
+        "Cross-team coordination and audit support"
       ]
     },
     "omni-sentinel": {
       "tag": "Detection and response per device",
-      "short": "Monitors multiple sites at once, detects suspicious behavior, and blocks automatically.",
-      "description": "Omni-Sentinel detects, correlates, and responds to threats across multiple sites. An agent at each site reads logs (SSH, Nginx, Apache, etc.), applies rules, and blocks attacks with ipset/nftables. The central console unifies information per client, deduplicates alerts, and uses local AI (Ollama) to explain what is happening. Includes Telegram notifications, a role-based dashboard, and a guided assistant.",
-      "idealFor": "Organizations with multiple servers or sites that need automatic detection and blocking.",
+      "short": "Detects and contains attacks across multiple sites with controlled response, offline queue and instant alerts.",
+      "description": "Omni-Sentinel is a multi-site attack detection, notification and response system for own infrastructure or managed multi-customer environments. It combines lightweight agents at each site, an analysis central and a web administration dashboard; the agents read local signals, apply threshold rules and send relevant events for correlation. It lets you approve or dismiss actions, run blocks and unblocks with allowlists and time limits, and keeps an offline queue so events are not lost when connectivity fails. It integrates ipset/nftables blocking, per-customer alert deduplication, local AI with safe output, Telegram notifications, a role-based panel and auditing.",
+      "idealFor": "Organisations with multiple servers or sites that need detection, human control and coordinated attack response.",
       "includes": [
-        "Per-site agent + central console",
-        "Automatic blocking (ipset/nftables)",
-        "Local AI with safe output",
+        "Lightweight agent per site and analysis central",
+        "Threshold rules and event correlation",
+        "Offline queue so events are not lost",
+        "Block and unblock with allowlist and time limit",
+        "Automatic blocking with ipset/nftables",
         "Telegram notifications",
-        "Dashboard with roles and auditing"
+        "Local AI with safe output",
+        "Dashboard with roles, auditing and per-customer view"
       ]
     },
     "omni-pki": {
       "tag": "Cryptography",
-      "short": "Issues and manages digital certificates to sign, encrypt, and build trust in your systems.",
-      "description": "Omni-PKI is a Public Key Infrastructure (PKI) for creating and managing X.509 digital certificates. It provides its own certificate authority (root and intermediate), digital signing (CAdES/XAdES/PAdES), timestamping, MFA access control, and chained auditing. Everything runs on the internal network, with a BYOK approach (your keys, under your control).",
-      "idealFor": "Organizations that need their own certificates, digital signatures, and internal cryptographic control.",
+      "short": "Your own certificate infrastructure with offline root authority, OCSP, CRL and timestamping.",
+      "description": "Omni-PKI is a public key infrastructure platform to issue and manage X.509 digital certificates with enterprise security criteria. Its three-tier architecture separates the offline root authority, the operational intermediate authority and the validation services OCSP, CRL and timestamping, reducing risk and controlling the certificate lifecycle. It includes an API, web portal, container deployment and support components for continuous operation. It issues, revokes and checks the status of certificates for users, services, devices or internal systems, with CAdES/XAdES/PAdES digital signatures, MFA, role-based access control and chained auditing. Everything runs on the internal network with a BYOK approach.",
+      "idealFor": "Organisations that need their own certificates, digital signatures and internal cryptographic control without relying on third parties.",
       "includes": [
-        "Own certificate authority",
-        "Digital signing and timestamping",
-        "MFA and role control",
+        "Offline root authority and intermediate authority",
+        "X.509 certificate issuance, revocation and status query",
+        "Validation with OCSP and CRL",
+        "Timestamping and CAdES/XAdES/PAdES signatures",
+        "API, web portal and container deployment",
+        "MFA and role-based access control",
         "Hash-chained auditing",
-        "Internal network operation"
+        "Internal network operation with BYOK approach"
       ]
     },
     "omni-plan": {
       "tag": "Compliance per unit",
-      "short": "Organizes plans, indicators, risks, and compliance evidence in one place.",
-      "description": "Omni-Plan is a platform for managing regulatory compliance and organizational planning. It connects strategic objectives, indicators (KPIs), risks, improvement actions, and evidence. It makes audits easier because everything is traced: what was planned, who did it, and what evidence supports it. It is deployed in your infrastructure with secure access (TLS 1.3).",
-      "idealFor": "Companies and institutions that need to organize their management system and be audit-ready.",
+      "short": "Organises work plans, management systems, projects and compliance with traceable evidence per organisation.",
+      "description": "Omni-Plan is a multi-organisation platform for strategic planning, operations and compliance that connects daily execution with institutional management. It manages individual and corporate work plans linked to objectives, owners, deadlines and results, as well as projects and improvements under the same control criteria. It lets you configure management systems such as quality (ISO 9001), occupational health and safety or information security, structuring responsibilities, controls, evidence and follow-ups. Internal or external audits and controls are evidence-based, and a task only closes when the owner provides the corresponding evidence. It applies encryption at rest and in transit, strict per-organisation separation, roles, two-factor authentication, immutable auditing and management reports.",
+      "idealFor": "Companies and institutions that need to organise their management system, close gaps with evidence and respond confidently to audits.",
       "includes": [
-        "Strategic planning and KPIs",
-        "Risk and compliance management",
-        "Traceable evidence",
-        "Internal control and quality",
-        "Secure operations portal"
+        "Individual and corporate work plans",
+        "Objectives, KPIs, risks and improvement actions",
+        "Configurable management systems (ISO 9001, OHS, ISMS)",
+        "Projects and improvement management",
+        "Audits and controls supported by evidence",
+        "Task closure only with evidence provided",
+        "Encryption, per-organisation separation, roles and 2FA",
+        "Immutable auditing and management reports"
       ]
     },
     "omni-consult": {
       "tag": "RAG per unit",
-      "short": "An internal consultant that answers questions using your organization's own knowledge.",
-      "description": "Omni-Consult is an AI consultation platform (RAG) that learns from your company's documents: legal, technical, commercial, or health-related. Teams ask questions and receive answers based on corporate knowledge, without sending data to the internet. It allows isolated areas by domain and per-user permissions.",
-      "idealFor": "Organizations with a lot of internal knowledge that want fast and secure answers.",
+      "short": "Builds expert consultants per area that answer based on the organisation's own documentation.",
+      "description": "Omni-Consult is a multi-domain consulting platform with retrieval-augmented generation (RAG) that lets you build expert assistants per area without custom development. Each domain has its own document base, instructions, model and owners, ensuring answers aligned with the right context and preventing information from mixing across areas such as legal, medical, technical or human resources. It includes controlled domain publishing, isolated knowledge collections, role-based administration and content lifecycle management with secure deletion and restoration when applicable. Teams query in natural language and receive answers based on corporate knowledge without sending data to the internet.",
+      "idealFor": "Organisations with a lot of internal knowledge that want to turn it into a secure, consistent and traceable consultation service.",
       "includes": [
-        "Natural-language queries",
-        "Private corporate knowledge",
-        "Isolated areas by domain",
-        "Per-user permissions",
-        "Works without internet"
+        "Expert assistants per domain without custom development",
+        "Document base, instructions and model per domain",
+        "Isolated knowledge collections",
+        "Controlled domain publishing",
+        "Role-based administration and owners",
+        "Content lifecycle with secure deletion",
+        "Natural language queries without internet",
+        "Answer traceability"
       ]
     },
     "omni-iotcra": {
       "tag": "Compliance per app",
-      "short": "Helps IoT manufacturers organize evidence and comply with the Cyber Resilience Act (CRA).",
-      "description": "Omni-IoTCRA helps IoT device manufacturers organize and maintain compliance with the Cyber Resilience Act (CRA, EU) and NIS2. It centralizes evidence, processes, and controls associated with regulatory requirements. It works with offline licensing (fail-closed) and is deployed as a per-client instance.",
-      "idealFor": "IoT manufacturers that need to prepare and maintain CRA/NIS2 compliance.",
+      "short": "Helps IoT manufacturers comply with the European Cyber Resilience Act with order, controls and evidence.",
+      "description": "Omni-IoTCRA is a platform for IoT device manufacturers that need to prepare for and operate under the European Cyber Resilience Act (CRA) and NIS2. It organises the compliance process by centralising configuration, data and technical flows on a base prepared for demanding environments. It applies strict configuration validation at startup and operates with PostgreSQL and Redis, license management, notices and quality controls from the development and deployment cycle itself. It works with offline licensing (fail-closed) and is deployed as a per-customer instance.",
+      "idealFor": "IoT manufacturers that need to reduce regulatory uncertainty, prepare technical evidence and maintain CRA/NIS2 compliance.",
       "includes": [
-        "CRA/NIS2 evidence management",
+        "CRA and NIS2 evidence management",
         "Traceable controls and processes",
-        "100% offline licensing",
-        "Per-client instance",
-        "Compliance support"
+        "Strict configuration validation at startup",
+        "PostgreSQL and Redis for persistence and service",
+        "Offline licensing (fail-closed)",
+        "License and notice management",
+        "Quality controls in development and deployment",
+        "Per-customer instance and support"
       ]
     },
     "omni-vpn": {
       "tag": "Secure connectivity",
-      "short": "Secure external connection with logging and traceability for every session.",
-      "description": "Omni-VPN enables secure external connections using VPN with high-level encryption. The key point: it keeps full traceability. Every outbound connection is recorded, with session evidence, to support internal control and organizational compliance.",
-      "idealFor": "Organizations that need to access external resources without losing control or traceability.",
+      "short": "Secure outbound connection with recording and traceability of every session.",
+      "description": "Omni-VPN allows you to connect to the outside securely using VPN with high levels of encryption. What matters most: it keeps full traceability. Every outbound connection is recorded, with session evidence, to support internal control and organisational compliance.",
+      "idealFor": "Organisations that need to access external resources without losing control or traceability.",
       "includes": [
         "VPN with strong encryption",
-        "Session audit logging",
+        "Session audit log",
         "Connection traceability",
-        "Organization-level control",
-        "Deployment in your infrastructure"
+        "Per-organisation control",
+        "Deployment on your infrastructure"
       ]
     },
     "traxia": {
       "tag": "Transport and logistics per device",
-      "short": "A complete platform to manage transport, fleets, and end-to-end logistics.",
-      "description": "Traxia (LOBO NEGRO) is a full-cycle transport and logistics management platform. It includes a web dashboard with 19 screens and 10 languages, a secure API, driver and client apps, a geolocation database, and a task system for email, payments, and maps. Built to operate with full control and traceability.",
-      "idealFor": "Transport and logistics companies that need to control operations, fleet, and clients in one system.",
+      "short": "Digitalises transport end to end, from the driver's route to customer tracking.",
+      "description": "Traxia is a full-cycle transport and logistics management platform that connects operations, drivers and customers in one ecosystem. It includes a web administration panel, a documented REST API, mobile apps for driver and customer and a PostgreSQL/PostGIS database for operational and geographic information. It covers planning, shipment tracking, deliveries, payment collection, routes and geofences, giving all actors visibility of service status. It also includes tasks for email, payments and maps, and operates with traceability and full control.",
+      "idealFor": "Transport and logistics companies that need to control operations, fleet and customers in a single system.",
       "includes": [
-        "Web dashboard (19 screens, 10 languages)",
-        "Driver and client apps",
-        "Secure API with JWT",
-        "Geolocation and maps",
-        "Payments, email, and reports"
+        "Web administration panel (19 screens, 10 languages)",
+        "Documented and secure REST API",
+        "Driver and customer apps",
+        "PostgreSQL/PostGIS database",
+        "Routes, deliveries and geofences",
+        "Shipment tracking and customer visibility",
+        "Collection, payment and email control",
+        "Geolocation and maps"
       ]
     },
     "la-galeria": {
       "tag": "Art and music marketplace",
-      "short": "Marketplace to sell artwork and music with contracts, licenses, and protected payments.",
-      "description": "La Galería is a marketplace for artwork and music. It lets you publish works, define licenses, sign contracts, and collect payments in escrow that are released securely. It includes reputation profiles, chat, an admin panel, 2FA authentication for administrators, and movement auditing.",
-      "idealFor": "Artists, labels, and collectives that want to sell art and music with clear rules and secure payments.",
+      "short": "Marketplace to sell artworks and music with contracts, licenses and protected payments.",
+      "description": "La Galería is a marketplace for artworks and music. It allows creators to publish works, define licenses, sign contracts and get paid with escrow payments released securely. It includes profiles with reputation, chat, an administration panel, 2FA authentication for administrators and movement auditing.",
+      "idealFor": "Artists, labels and collectives that want to sell art and music with clear rules and secure payments.",
       "includes": [
-        "Art and music catalog",
+        "Art and music catalogue",
         "Contracts and licenses",
         "Escrow payments",
         "Reputation and ratings",
-        "Admin panel with 2FA"
+        "Administration panel with 2FA"
       ]
     },
     "omni-scholl": {
       "tag": "Training per unit",
-      "short": "An online course platform in Spanish, ready to train teams or communities.",
-      "description": "Omni-Scholl is a training platform based on Moodle, in Spanish and ready to use on your local network. It includes certificates, roles (instructor/student), sample courses, quizzes, and a confirmed payment flow. It is a solid base for internal or institutional training programs, without depending on the cloud.",
-      "idealFor": "Institutions and companies that need to train people with their own platform.",
+      "short": "Launches a Spanish-language virtual school ready to teach, assess and certify.",
+      "description": "omni-scholl is a Spanish-language virtual school platform packaged with the services needed to operate stably and reproducibly. It includes a web server, database, test mail and scheduled tasks, along with installation, verification and secure connection activation scripts. It incorporates course, user and certificate management, quick checks of the main flow and container deployment for an orderly rollout. It is a reliable base for face-to-face, virtual or blended training programmes under the organisation's own controlled operation.",
+      "idealFor": "Institutions and companies that need to train people with their own virtual campus, without relying on the cloud.",
       "includes": [
-        "Moodle in Spanish",
-        "Certificates and assessments",
-        "Instructor and student roles",
-        "Ready-to-use demo course",
-        "Local deployment with optional HTTPS"
+        "Spanish-language virtual campus ready to operate",
+        "Web server, database, test mail and scheduled tasks",
+        "Course, user and certificate management",
+        "Installation, verification and secure connection scripts",
+        "Quick checks of the main flow",
+        "Container deployment",
+        "Assessments and ready demo course",
+        "Face-to-face, virtual or blended training"
       ]
     },
     "la-secretaria": {
       "tag": "Transcription and minutes",
-      "short": "Converts meetings and audio into text, summaries, and commitments, without going to the cloud.",
-      "description": "La Secretaria is a local system that turns meetings and audio into text, summaries, and action items. Transcription and summarization run on the client's machine or private network: nothing is sent to cloud services. It includes role-based access control, multi-organization support, and license quotas.",
+      "short": "Turns meetings and audio into text, summaries and commitments without going to the cloud.",
+      "description": "La Secretaria is a local system that transforms meetings and audio into text, summaries and lists of commitments. Transcription and summarisation run on the customer's machine or private network: nothing is sent to cloud services. It includes role-based access control, multi-organisation support and a per-license quota.",
       "idealFor": "Teams that want meeting minutes and summaries while keeping information private.",
       "includes": [
         "Local audio transcription",
-        "Summaries and action items",
+        "Summaries and commitments",
         "No cloud upload",
         "Access control and roles",
-        "Multi-organization"
+        "Multi-organisation"
       ]
     },
     "omni-conf": {
       "tag": "Conferences per unit",
-      "short": "A private meeting room on your network to talk, share screens, and generate minutes.",
-      "description": "Omni-Conf is a private videoconferencing platform for your network. It allows you to connect, talk, share screens, and generate subtitles and minutes. It uses WebRTC with its own signaling and can rely on STUN/TURN depending on the network. Everything stays inside the client's infrastructure, without depending on external services.",
-      "idealFor": "Organizations that need private virtual meetings without using public platforms.",
+      "short": "Turns meeting recordings into clear, actionable minutes without sending data to the cloud.",
+      "description": "Omni-Conf is a web application to record meetings and generate structured reports locally, designed for organisations that need productivity without compromising confidentiality. It captures audio, transcribes in real time or deferred with local Whisper and produces summaries with topics, decisions, actions and risks. It includes minute customization, speaker diarization on advanced plans, export to PDF, DOCX and HTML and multi-user management by invitation and roles. It works offline and can be deployed in containers; it also offers private videoconferencing with WebRTC, screen sharing and subtitles inside your network.",
+      "idealFor": "Committees, projects, legal areas and executive teams that need a reliable record of agreements without using public platforms.",
       "includes": [
-        "Videoconferencing on local network",
-        "Screen sharing and presence",
-        "Subtitles and minutes",
-        "Own signaling (WebRTC)",
-        "No cloud dependency"
+        "Local recording and transcription with Whisper",
+        "Real-time or deferred transcription",
+        "Summaries with topics, decisions, actions and risks",
+        "Minute customization and speaker diarization",
+        "Export to PDF, DOCX and HTML",
+        "Multi-user management by invitation and roles",
+        "Private WebRTC videoconferencing and screen sharing",
+        "Offline operation and container deployment"
+      ]
+    },
+    "omni-audit": {
+      "tag": "Compliance and auditing",
+      "short": "Digitalises regulatory audits and delivers defensible compliance evidence from start to finish.",
+      "description": "Omni-Audit is a multi-organisation governance and regulatory compliance system that turns scattered audits into controlled, traceable processes. It lets you define regulations, build dynamic checklists, record evidence and generate PDF reports with a clear workflow for audit, compliance and management teams. It separates data by organisation and applies access controls and isolation to operate securely in corporate scenarios. It strengthens evidence trust through a chain of custody with chained SHA-256 fingerprints and ECDSA signatures, plus a data-driven rules engine to assess compliance. It supports operation on own infrastructure and isolated deployments for regulated environments.",
+      "idealFor": "Audit, compliance and management teams that need to turn compliance into a continuous, measurable and demonstrable capability.",
+      "includes": [
+        "Regulation management and dynamic checklists",
+        "Evidence recording with chain of custody",
+        "Chained SHA-256 fingerprint and ECDSA signature",
+        "Data-driven rules engine",
+        "PDF reports for audit and management",
+        "Per-organisation data separation",
+        "Access controls and isolation",
+        "Deployment on own or isolated infrastructure"
+      ]
+    },
+    "omni-authgw": {
+      "tag": "Centralized authentication",
+      "short": "A single access gateway protects all OMNI panels without modifying each application.",
+      "description": "omni-authgw is the OMNI ecosystem authentication gateway for operation panels and consoles. It publishes panel access, requires login and routes requests to the internal system, so each application does not have to solve access control separately. It concentrates user administration in authorized profiles: controlled onboarding, mandatory password change on first access, logical deactivation with immediate session closure and traceable reactivation. It reserves dedicated routes for session, health and management, keeping access logic separate from business logic. It unifies the entry experience and reduces configuration errors that could leave interfaces exposed.",
+      "idealFor": "Organisations and teams that operate several OMNI panels and need to standardize access security and simplify administration.",
+      "includes": [
+        "Single access gateway for OMNI panels and consoles",
+        "Mandatory login before routing to the internal system",
+        "Controlled onboarding and mandatory password change",
+        "Logical deactivation with immediate session closure",
+        "Traceable user reactivation",
+        "Separate session, health and management routes",
+        "Centralized administration of authorized profiles",
+        "Reduced configuration errors"
+      ]
+    },
+    "omni-cctv": {
+      "tag": "Intelligent video surveillance",
+      "short": "Turns existing cameras into an intelligent video surveillance platform without replacing infrastructure.",
+      "description": "omni-cctv is a multi-organisation video surveillance platform with local analytics and access control that integrates with already installed cameras, NVRs and VMSs. It leverages available infrastructure to add a management, visualization and intelligence layer, keeping video, metadata and inference inside the local network by default. It brings together capture, processing, analytics and visualization in a segmented deployment, with components ready for service-based operation and phased evolution. It protects existing investment and improves supervision capability with a privacy-focused, self-hosted approach.",
+      "idealFor": "Organisations that need more value from their camera system without replacing equipment or adding disorderly complexity.",
+      "includes": [
+        "Integration with existing cameras, NVRs and VMSs",
+        "Local analytics with in-network processing",
+        "Video and metadata inside own infrastructure",
+        "Multi-organisation management with access control",
+        "Segmented deployment by services",
+        "Capture, processing, analytics and visualization",
+        "Phased evolution without replacing equipment",
+        "Privacy and data sovereignty approach"
+      ]
+    },
+    "omni-count": {
+      "tag": "Counting and reconciliation",
+      "short": "Controls counts and reconciliations with full traceability for operations that do not allow discrepancies.",
+      "description": "Omni-Count is a counting and reconciliation system designed for operations where accuracy and traceability are critical. It records and supervises counting processes with user and role control, keeping a clear history of actions and results. Its architecture includes an API, web interface, PostgreSQL database and observability components to monitor the operational health of the service. It is ready for container deployment and verification workflows that make the solution easier to implement, maintain and audit. It helps reduce discrepancies, detect deviations quickly and sustain reliable controls in financial, logistics or administrative areas.",
+      "idealFor": "Financial, logistics and administrative areas that need reliable, transparent and auditable counting processes.",
+      "includes": [
+        "Counting and reconciliation recording and supervision",
+        "User and role control",
+        "Traceable history of actions and results",
+        "API and web interface",
+        "PostgreSQL database",
+        "Observability and operational health components",
+        "Container deployment",
+        "Verification workflows for auditing"
+      ]
+    },
+    "omni-echotranscribe": {
+      "tag": "Background transcription and minutes",
+      "short": "Transcribes and summarizes meetings in the background, even combining several sessions into a single set of minutes.",
+      "description": "Omni-EchoTranscribe V2.0 expands transcription and minute-taking capacity for teams with a heavy meeting load. The platform records, transcribes locally and generates structured reports as background tasks, letting users follow progress without blocking their work. It merges several meetings into a single set of minutes in a defined order, stores content encrypted at rest and offers speaker diarization. It includes export to multiple formats and multi-user management with per-plan licensing. All processing happens inside the customer's environment to protect confidentiality.",
+      "idealFor": "Executive teams, committees and professionals with many meetings who need reliable minutes without sacrificing confidentiality.",
+      "includes": [
+        "Local recording and transcription",
+        "Background processing with progress tracking",
+        "Merging several meetings into one ordered set of minutes",
+        "Encrypted storage of content at rest",
+        "Speaker diarization",
+        "Structured reports and export to multiple formats",
+        "Multi-user management with per-plan licensing",
+        "Privacy: processing inside the customer's environment"
+      ]
+    },
+    "omni-lic": {
+      "tag": "Ecosystem licensing",
+      "short": "Issues and controls OMNI ecosystem licenses with secure signing and centralized management.",
+      "description": "Omni-Lic is the OMNI ecosystem web service for license issuance, validation and administration. It manages customers, requests and licenses from a central panel with a technical base focused on security and traceability. Ed25519 cryptographic signing underpins trust in every issued license and supports the full cycle from request to activation. It supports SQLite or PostgreSQL depending on the deployment scenario and offers key generation and operational administration tools. By integrating with the other products, it acts as a cross-cutting piece connecting technical operation and commercial control.",
+      "idealFor": "Internal teams and partners that need orderly monetization, activation control and reduced unauthorized use.",
+      "includes": [
+        "License issuance, validation and administration",
+        "Central panel for customers, requests and licenses",
+        "Ed25519 cryptographic signing",
+        "Full flow from request to activation",
+        "Support for SQLite and PostgreSQL",
+        "Key generation tools",
+        "Operational administration and traceability",
+        "Cross-cutting integration with OMNI products"
+      ]
+    },
+    "omni-secaas": {
+      "tag": "Physical security as a service",
+      "short": "Unifies physical security across multiple sites (video, alarms, fire and access) in one scalable platform.",
+      "description": "omni-SECaaS is a multi-organisation, edge-oriented physical security as a service platform designed to integrate CCTV, alarms, fire and access control into a centralized operation. It does not replace existing systems: it builds on components already in place and coordinates them through gateways, a rules engine and per-site and central deployments. It scales by sites and keeps local operation even in distributed scenarios. It includes event management, risk prioritization, access control and specific workflows for critical incidents such as fire, with a technical base ready to scale and expose integration capabilities in an orderly way.",
+      "idealFor": "Operators, integrators and corporate customers looking to reduce physical security fragmentation and improve response times.",
+      "includes": [
+        "CCTV, alarm, fire and access control integration",
+        "Multi-organisation edge-oriented architecture",
+        "Gateways and rules engine",
+        "Per-site and central deployment",
+        "Event management and risk prioritization",
+        "Workflows for critical incidents such as fire",
+        "Local operation in distributed scenarios",
+        "Scalable base by site and integration capabilities"
       ]
     }
   },
   "servicesList": [
     {
       "name": "Training",
-      "description": "Training and knowledge transfer adapted to the team.",
+      "description": "Practical training for technical teams and users, aimed at reducing risks and improving daily operations.",
       "price": "40 USD",
       "unit": "per person"
     },
     {
       "name": "Secure development",
-      "description": "Security built in from design and throughout the full lifecycle.",
+      "description": "Building solutions with security controls embedded from design and throughout the entire lifecycle.",
       "price": "13 USD/hour",
       "unit": "custom consultation"
     },
     {
       "name": "Turnkey solutions",
-      "description": "Comprehensive design and delivery of a solution ready to operate.",
+      "description": "End-to-end delivery of ready-to-operate solutions, from analysis and implementation to commissioning.",
       "price": "13 USD/hour",
       "unit": "custom consultation"
     },
     {
       "name": "Policies, procedures, and ISP documentation",
-      "description": "Preparation and review of policies and the information security plan.",
+      "description": "Preparation and updating of normative and operational documents to organize information security management.",
       "price": "300 USD",
       "unit": "per unit"
     },
     {
       "name": "Accreditation dossier",
-      "description": "Preparation and organization of evidence for accreditation processes.",
+      "description": "Preparation and organization of evidence and documents for accreditation and evaluation processes.",
       "price": "500 USD",
       "unit": "per app"
     },
     {
       "name": "Code analysis",
-      "description": "Code review to detect security and quality issues.",
+      "description": "Source code review to identify vulnerabilities, weaknesses and improvement opportunities before deployment.",
       "price": "50 USD",
       "unit": "per app"
     },
     {
       "name": "Cybersecurity collaboration",
-      "description": "On-demand or ongoing expert support integrated with your team.",
+      "description": "Specialized support to strengthen internal teams in protection, monitoring and response tasks.",
       "price": "20 USD",
       "unit": "per day"
     },
     {
-      "name": "QA and CI/CD performance",
-      "description": "Automated quality and performance tests in your pipelines.",
+      "name": "Application quality and performance assurance",
+      "description": "Continuous quality and performance verification, with automatable tests integrated into the continuous integration and delivery flow.",
       "price": "600 USD",
       "unit": "per month (500 tests)"
     },
     {
-      "name": "Infrastructure analysis",
-      "description": "Infrastructure assessment to identify risks and improvements.",
+      "name": "Infrastructure analysis (diagnosis)",
+      "description": "Technical infrastructure assessment to detect gaps, risks and improvement priorities.",
       "price": "130 / 120 / 110 USD",
-      "unit": "1 node / 1–10 / >11"
+      "unit": "1 node / 1-10 / >11"
     },
     {
       "name": "Security audit",
-      "description": "Structured review of security posture against agreed controls.",
+      "description": "Systematic review of controls, processes and evidence to validate the security and compliance level.",
       "price": "130 / 120 / 110 USD",
       "unit": "by scale"
     },
     {
       "name": "R&D support",
-      "description": "Expert support for research and development initiatives.",
+      "description": "Technical support for research and development initiatives with security and feasibility criteria.",
       "price": "130 / 120 / 110 USD",
       "unit": "by scale"
     },
     {
       "name": "Ethical hacking",
-      "description": "Authorized security tests that simulate controlled attacks.",
+      "description": "Controlled defence assessment using authorized attack techniques to discover real weaknesses.",
       "price": "130 / 120 / 110 USD",
       "unit": "by scale"
     },
     {
       "name": "Trace analysis",
-      "description": "Examination of logs and technical evidence to reconstruct events.",
+      "description": "Review of technical traces and logs to reconstruct events, identify anomalies and support decisions.",
       "price": "30 / 25 / 20 USD",
       "unit": "by scale"
     },
     {
-      "name": "Incident analysis, forensics, and investigation",
-      "description": "Support to identify and understand incidents with an evidence-based approach.",
+      "name": "Incident analysis, forensics and investigation",
+      "description": "Specialized support to determine the cause, scope and impact of incidents, with evidence preservation and analysis.",
       "price": "400 / 700 / 1,200 USD",
       "unit": "week / fortnight / month"
     },
     {
+      "name": "Security partner",
+      "description": "Continuous support as a strategic ally to plan, execute and improve the organization's security.",
+      "price": "Consult",
+      "unit": "by scope"
+    },
+    {
+      "name": "Penetration testing for mobile, programs and systems",
+      "description": "Authorized intrusion tests on mobile applications, programs and systems to validate their resistance to real attacks.",
+      "price": "Consult",
+      "unit": "by scope"
+    },
+    {
+      "name": "Integration into your secure development lifecycle (DevSecOps)",
+      "description": "Embedding security controls within the development and operations flow to detect risks early and continuously.",
+      "price": "Consult",
+      "unit": "by scope"
+    },
+    {
+      "name": "Staff impersonation tests",
+      "description": "Controlled impersonation exercises to measure staff readiness and strengthen response capability.",
+      "price": "Consult",
+      "unit": "by scope"
+    },
+    {
+      "name": "Red team service",
+      "description": "Realistic adversarial simulations to assess the organization's detection, response and resilience capability.",
+      "price": "Consult",
+      "unit": "by scope"
+    },
+    {
       "name": "Security assessment report",
-      "description": "Independent technical evaluation with conclusions and risk level.",
+      "description": "Independent technical assessment with conclusions and risk level.",
       "price": "Custom consultation",
       "unit": "by scope"
     },
     {
       "name": "Investment advisory",
-      "description": "Support to evaluate and carry out investment projects.",
+      "description": "Support to evaluate and materialize investment projects.",
       "price": "Custom consultation",
       "unit": "by scope"
     }
@@ -804,8 +994,8 @@
       "type": "bundle",
       "typeLabel": "Bundle",
       "value": "3 solutions",
-      "description": "A combination for educational and cultural institutions: La Secretaría + La Galería + Omni-Scholl, with onboarding support.",
-      "appliesTo": "La Secretaría, La Galería, Omni-Scholl",
+      "description": "A combination for educational and cultural institutions: La Secretaria + La Galería + omni-scholl, with onboarding support.",
+      "appliesTo": "La Secretaria, La Galería, omni-scholl",
       "conditions": "Subject to scope and user-count assessment. Conditions defined by OMNI."
     },
     {

@@ -379,7 +379,7 @@ function offerNode({
   };
 }
 
-/** Full OMNI catalog (19 products + transversal services) as a localized OfferCatalog. */
+/** Full OMNI catalog (26 products + transversal services) as a localized OfferCatalog. */
 export function offerCatalogNode(lang: Lang, catalogKey: RouteKey = "services") {
   const dict = getDictionary(lang);
   const localProducts = dict.products as Record<string, { short?: string; description?: string }>;
@@ -388,17 +388,21 @@ export function offerCatalogNode(lang: Lang, catalogKey: RouteKey = "services") 
   const servicesPath = localizedPath(lang, "services");
   const servicesUrl = abs(servicesPath);
   const offers: Record<string, unknown>[] = [];
+  const seenProducts = new Set<string>();
 
   for (const field of fields) {
     const category = localFields[field.id]?.name ?? field.name;
     for (const p of productsByField(field.id)) {
+      // A product can be listed in more than one field; index it once.
+      if (seenProducts.has(p.slug)) continue;
+      seenProducts.add(p.slug);
       const lp = localProducts[p.slug] ?? {};
       offers.push(
         offerNode({
           name: p.name,
           description: lp.short ?? p.short,
           category,
-          url: `${servicesUrl}?campo=${p.field}&producto=${p.slug}`,
+          url: `${servicesUrl}?campo=${field.id}&producto=${p.slug}`,
           image: p.image,
           priceSource: priceAnchor(p),
         })

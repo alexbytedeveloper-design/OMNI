@@ -241,19 +241,22 @@ export default function ServicesView() {
             <p className="lead">{t("services.heroLead")}</p>
           </div>
           <div className="products-grid">
-            {services.map((s) => (
-              <article className="card service-card" key={s.name}>
-                <h3 className="product-name">{s.name}</h3>
-                <p className="product-desc">{s.description}</p>
-                <div className="product-foot">
-                  <div>
-                    <span className="price-pill-label">{t("services.prices")}</span>
-                    <span className="product-price">{s.price}</span>
+            {services.map((s, i) => {
+              const local = (d as any).servicesList?.[i] ?? {};
+              return (
+                <article className="card service-card" key={s.name}>
+                  <h3 className="product-name">{local.name ?? s.name}</h3>
+                  <p className="product-desc">{local.description ?? s.description}</p>
+                  <div className="product-foot">
+                    <div>
+                      <span className="price-pill-label">{t("services.prices")}</span>
+                      <span className="product-price">{local.price ?? s.price}</span>
+                    </div>
+                    <span className="service-unit">{local.unit ?? s.unit}</span>
                   </div>
-                  <span className="service-unit">{s.unit}</span>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
           <p className="promo-note">{t("services.priceFootnote")}</p>
         </div>
