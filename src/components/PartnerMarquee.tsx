@@ -8,6 +8,8 @@ type LoopItem = { name?: string; role?: string };
 
 /**
  * Infinite partner logo marquee.
+ * - Shows only the partner logo (icon) on screen; the partner name stays as the
+ *   image alt text so assistive tech still announces who each logo belongs to.
  * - The list is rendered twice; the second copy is hidden from assistive tech
  *   and the track translates by -50% for a seamless loop (no JS timers).
  * - Pauses on hover and keyboard focus.
@@ -26,7 +28,7 @@ export default function PartnerMarquee() {
 
   if (items.length === 0) return null;
 
-  const style = { "--marquee-duration": `${Math.max(26, items.length * 7)}s` } as CSSProperties;
+  const style = { "--marquee-duration": `${Math.max(18, items.length * 3)}s` } as CSSProperties;
 
   return (
     <section className="partners-band" aria-labelledby="partners-marquee-label">
@@ -53,16 +55,12 @@ export default function PartnerMarquee() {
                   <Img
                     className="partner-pill-logo"
                     src={item.logoSrc}
-                    alt=""
-                    width={40}
-                    height={40}
+                    alt={item.name}
+                    width={48}
+                    height={48}
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className="partner-pill-text">
-                    <span className="partner-pill-name">{item.name}</span>
-                    {item.role ? <span className="partner-pill-role">{item.role}</span> : null}
-                  </span>
                 </li>
               ))}
             </ul>
