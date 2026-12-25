@@ -46,10 +46,10 @@ export default function Page() {
         <div className="wrap page-hero-inner">
           <Img
             className="page-hero-brand"
-            src="/brand/omni-logo-on-dark.svg"
+            src="/brand/omni-logo-stacked-on-dark.svg"
             alt="OMNI"
-            width={770}
-            height={222}
+            width={471}
+            height={426}
             loading="eager"
             decoding="async"
           />

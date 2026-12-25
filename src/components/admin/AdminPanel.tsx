@@ -139,10 +139,10 @@ function AdminGate({ text, error = false, onRetry }: { text: string; error?: boo
       <div className="card card--static admin-login-card">
         <Img
           className="admin-login-logo"
-          src="/brand/omni-logo-on-light.svg"
+          src="/brand/omni-logo-horizontal-on-light.svg"
           alt="OMNI"
-          width={770}
-          height={222}
+          width={1053}
+          height={348}
           loading="eager"
           decoding="async"
         />
@@ -554,10 +554,10 @@ export default function AdminPanel() {
           <a className="admin-brand" href="/" aria-label="OMNI, ir al sitio público">
             <Img
               className="admin-brand-logo"
-              src="/brand/omni-logo-on-light.svg"
+              src="/brand/omni-logo-horizontal-on-light.svg"
               alt="OMNI"
-              width={770}
-              height={222}
+              width={1053}
+              height={348}
               loading="eager"
               decoding="async"
             />

@@ -51,6 +51,9 @@ export const IconSearch = (p: P) => <S {...p}><circle cx="11" cy="11" r="7" /><p
 export const IconCalendar = (p: P) => <S {...p}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></S>;
 export const IconTag = (p: P) => <S {...p}><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.4" /></S>;
 export const IconPlay = (p: P) => <S {...p}><path d="M8 5.5v13l11-6.5-11-6.5Z" /></S>;
+export const IconHome = (p: P) => <S {...p}><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M9.5 21v-6h5v6" /></S>;
+export const IconInfo = (p: P) => <S {...p}><circle cx="12" cy="12" r="10" /><path d="M12 11v5" /><path d="M12 8h.01" /></S>;
+export const IconHelp = (p: P) => <S {...p}><circle cx="12" cy="12" r="10" /><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4" /><path d="M12 17.5h.01" /></S>;
 
 export const FieldIcon = ({ name, size = 24, className }: { name: string; size?: number; className?: string }) => {
   if (name === 'shield') return <IconShield size={size} className={className} />;

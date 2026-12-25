@@ -173,65 +173,44 @@ export default function LoginView() {
 
   return (
     <div>
-      <section className="band band--paper auth-band">
-        <div className="wrap auth-grid">
-          <div className="auth-intro">
-            <Img
-              className="auth-brand-logo"
-              src="/brand/omni-logo-on-light.svg"
-              alt="OMNI"
-              width={770}
-              height={222}
-              loading="eager"
-              decoding="async"
-            />
-            <h1 className="auth-title">
-              {t("login.titleA")}
-              <span className="accent">{t("login.titleB")}</span>
-            </h1>
-            <p className="lead auth-lead">{t("login.lead")}</p>
-          </div>
+      <section className="band auth-band auth-band--minimal" aria-label={t("nav.login")}>
+        <div className="auth-ambient" aria-hidden="true">
+          <span className="auth-orb auth-orb--a" />
+          <span className="auth-orb auth-orb--b" />
+          <span className="auth-orb auth-orb--c" />
+        </div>
 
-          <div className="auth-visual">
-            <Img
-              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
-              alt=""
-              loading="eager"
-              decoding="async"
-            />
-            <div className="auth-visual-overlay">
-              <div className="auth-visual-title">{t("login.visualTitle")}</div>
-              <p className="auth-visual-text">{t("login.visualText")}</p>
-              <div className="auth-benefits">
-                {[t("login.benefits1"), t("login.benefits2"), t("login.benefits3")].map((b) => (
-                  <div className="auth-benefit" key={b}>
-                    <IconCheck size={15} />
-                    <span>{b}</span>
-                  </div>
-                ))}
-              </div>
+        <div className="wrap auth-shell">
+          <div className="card auth-card auth-card--glass card--static">
+            <div className="auth-brand">
+              <Img
+                className="auth-brand-logo"
+                src="/brand/omni-logo-stacked-on-light.svg"
+                alt="OMNI"
+                width={396}
+                height={427}
+                loading="eager"
+                decoding="async"
+              />
+              <p className="auth-kicker">OMNI</p>
+              <h1 className="auth-title">
+                {t("login.titleA")}
+                <span className="accent">{t("login.titleB")}</span>
+              </h1>
+              <p className="auth-lead">{t("login.lead")}</p>
             </div>
-          </div>
 
-          <div className="card auth-card card--static">
             {session ? (
               <div className="auth-session">
                 <span className="auth-session-badge">
                   <IconShieldCheck size={14} />
                   {t("login.sessionTitle")}
                 </span>
-                <div className="auth-head">
-                  <span className="auth-head-icon"><IconUser size={22} /></span>
-                  <div>
-                    <h2>{t("login.sessionTitle")}</h2>
-                    <p>{t("login.sessionText")}</p>
-                  </div>
-                </div>
-                <div className="auth-user">
+                <div className="auth-head auth-head--session">
                   <span className="auth-avatar">{initial}</span>
                   <div>
-                    <div className="auth-user-name">{session.name}</div>
-                    <div className="auth-user-mail">{session.email}</div>
+                    <h2>{session.name || t("login.sessionTitle")}</h2>
+                    <p>{t("login.sessionText")}</p>
                   </div>
                 </div>
                 <div className="auth-meta">
@@ -247,10 +226,10 @@ export default function LoginView() {
                   </div>
                 </div>
                 <div className="auth-actions">
-                  <Link href="/servicios" className="btn btn--primary">
+                  <Link href="/servicios" className="btn btn--primary auth-submit">
                     {t("home.ctaPrimary")}
                   </Link>
-                  <button type="button" className="btn btn--ghost" onClick={logout} disabled={busy}>
+                  <button type="button" className="btn btn--ghost auth-submit" onClick={logout} disabled={busy}>
                     <IconLogout size={16} />
                     {t("login.logout")}
                   </button>
@@ -279,19 +258,11 @@ export default function LoginView() {
                   </button>
                 </div>
 
-                <div className="auth-head">
-                  <span className="auth-head-icon"><IconLock size={22} /></span>
-                  <div>
-                    <h2>{tab === "login" ? t("login.welcome") : t("login.create")}</h2>
-                    <p>{tab === "login" ? t("login.welcomeSub") : t("login.createSub")}</p>
-                  </div>
-                </div>
-
                 {error && <div className="alert alert--error" role="alert">{error}</div>}
                 {notice && <div className="alert alert--ok" role="status">{notice}</div>}
 
                 {tab === "login" ? (
-                  <form className="form" onSubmit={onLogin} aria-busy={busy}>
+                  <form className="form auth-form" onSubmit={onLogin} aria-busy={busy}>
                     <label className="form-field">
                       <span>{t("login.email")}</span>
                       <input
@@ -314,39 +285,38 @@ export default function LoginView() {
                         placeholder="••••••••"
                       />
                     </label>
-                    <button type="submit" className="btn btn--primary" disabled={busy}>
+                    <button type="submit" className="btn btn--primary auth-submit" disabled={busy}>
+                      <IconLock size={16} />
                       {t("login.enter")}
                     </button>
-                    <p className="form-note">
+                    <p className="form-note auth-note">
                       <IconShieldCheck size={14} />
                       {t("login.note")}
                     </p>
                   </form>
                 ) : (
-                  <form className="form" onSubmit={onRegister} aria-busy={busy}>
-                    <div className="form-row">
-                      <label className="form-field">
-                        <span>{t("login.fullName")}</span>
-                        <input
-                          type="text"
-                          autoComplete="name"
-                          required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder={t("contact.namePh")}
-                        />
-                      </label>
-                      <label className="form-field">
-                        <span>{t("login.org")}</span>
-                        <input
-                          type="text"
-                          autoComplete="organization"
-                          value={org}
-                          onChange={(e) => setOrg(e.target.value)}
-                          placeholder={t("contact.companyPh")}
-                        />
-                      </label>
-                    </div>
+                  <form className="form auth-form" onSubmit={onRegister} aria-busy={busy}>
+                    <label className="form-field">
+                      <span>{t("login.fullName")}</span>
+                      <input
+                        type="text"
+                        autoComplete="name"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder={t("contact.namePh")}
+                      />
+                    </label>
+                    <label className="form-field">
+                      <span>{t("login.org")}</span>
+                      <input
+                        type="text"
+                        autoComplete="organization"
+                        value={org}
+                        onChange={(e) => setOrg(e.target.value)}
+                        placeholder={t("contact.companyPh")}
+                      />
+                    </label>
                     <label className="form-field">
                       <span>{t("login.email")}</span>
                       <input
@@ -382,10 +352,11 @@ export default function LoginView() {
                         />
                       </label>
                     </div>
-                    <button type="submit" className="btn btn--primary" disabled={busy}>
+                    <button type="submit" className="btn btn--primary auth-submit" disabled={busy}>
+                      <IconShieldCheck size={16} />
                       {t("login.createBtn")}
                     </button>
-                    <p className="form-note">
+                    <p className="form-note auth-note">
                       <IconShieldCheck size={14} />
                       {t("login.note")}
                     </p>

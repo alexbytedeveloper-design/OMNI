@@ -3,7 +3,7 @@ import { buildUnsplashSrcSet } from "./image";
 
 describe("buildUnsplashSrcSet", () => {
   it("returns undefined for non-Unsplash URLs", () => {
-    expect(buildUnsplashSrcSet("/brand/omni-logo-on-dark.svg")).toBeUndefined();
+    expect(buildUnsplashSrcSet("/brand/omni-logo-horizontal-on-dark.svg")).toBeUndefined();
     expect(buildUnsplashSrcSet("https://example.com/a.jpg?w=800")).toBeUndefined();
     expect(buildUnsplashSrcSet("")).toBeUndefined();
   });

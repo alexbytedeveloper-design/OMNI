@@ -1,79 +1,105 @@
 "use client";
 import Link from "next/link";
-import Img from "./Img";
-import { IconClose, IconMail, IconPin } from "./Icons";
+import {
+  IconBook,
+  IconClose,
+  IconHelp,
+  IconHome,
+  IconInfo,
+  IconLayers,
+  IconLock,
+  IconMail,
+  IconPin,
+  IconTag,
+} from "./Icons";
 import { navItems } from "./nav";
 import { useI18n } from "../i18n/I18nProvider";
-import { localizedPath, routeFromPath } from "../i18n/routes";
+import { localizedPath, routeFromPath, type RouteKey } from "../i18n/routes";
 import { useModal } from "../hooks/useModal";
 
+type IconComponent = (p: { size?: number }) => React.ReactElement;
+
+const navIcons: Record<RouteKey, IconComponent> = {
+  home: IconHome,
+  about: IconInfo,
+  services: IconLayers,
+  contact: IconMail,
+  news: IconBook,
+  promos: IconTag,
+  faq: IconHelp,
+  login: IconLock,
+};
+
+/**
+ * Bottom navigation dock shown on small screens. The header hamburger (which
+ * replaces the login button below 1280px) morphs into an X while this dock is
+ * open, so the panel stays below the header and never covers the close button.
+ */
 export default function MobileMenu({ onClose, path }: { onClose: () => void; path: string }) {
   const { t, lang } = useI18n();
   const panelRef = useModal(true, onClose);
   const activeKey = routeFromPath(path)?.key;
 
   return (
-    <div className="modal-shell">
-      <div className="modal-backdrop" onClick={onClose} />
+    <div className="mobile-dock-shell">
+      <div className="mobile-dock-backdrop" onClick={onClose} aria-hidden="true" />
       <div
-        className="modal-panel mobile-menu-panel"
+        className="mobile-dock-panel"
+        id="mobile-dock"
         role="dialog"
         aria-modal="true"
         aria-label={t("nav.navigation")}
         tabIndex={-1}
         ref={panelRef}
       >
-        <div className="modal-head">
-          <div className="modal-head-brand">
-            <Img
-              className="modal-brand-logo"
-              src="/brand/omni-logo-on-light.svg"
-              alt="OMNI"
-              width={770}
-              height={222}
-            />
-            <div className="modal-sub">{t("nav.navigation")}</div>
-          </div>
-          <button type="button" className="modal-close" onClick={onClose} aria-label={t("nav.close")}>
-            <IconClose size={20} />
+        <div className="dock-head">
+          <span className="dock-title">{t("nav.navigation")}</span>
+          <button
+            type="button"
+            className="dock-close"
+            onClick={onClose}
+            aria-label={t("nav.close")}
+            title={t("nav.close")}
+          >
+            <IconClose size={18} />
           </button>
         </div>
-        <div className="modal-body">
-          <nav className="mobile-nav" aria-label={t("nav.navigation")}>
-            {navItems.map((item) => {
-              const active = activeKey === item.key;
-              return (
-                <Link
-                  key={item.key}
-                  href={localizedPath(lang, item.key)}
-                  onClick={onClose}
-                  className={`mobile-nav-link ${active ? "is-active" : ""}`}
-                  aria-current={active ? "page" : undefined}
-                >
-                  {t(item.labelKey)}
-                </Link>
-              );
-            })}
-            <Link
-              href={localizedPath(lang, "login")}
-              onClick={onClose}
-              className="mobile-nav-link mobile-nav-link--accent"
-            >
-              {t("nav.login")}
-            </Link>
-          </nav>
-          <div className="catalog-contact catalog-contact--menu">
-            <div className="catalog-contact-item">
-              <IconPin size={15} />
-              <span>
-                {t("brand.park")} — {t("brand.location")}
-              </span>
-            </div>
-            <a className="catalog-contact-item catalog-contact-link" href="mailto:contacto@omni.cu">
-              <IconMail size={15} />
-              <span>contacto@omni.cu</span>
-            </a>
-          </div>
+
+        <nav className="dock-nav" aria-label={t("nav.navigation")}>
+          {navItems.map((item) => {
+            const Icon = navIcons[item.key];
+            const active = activeKey === item.key;
+            return (
+              <Link
+                key={item.key}
+                href={localizedPath(lang, item.key)}
+                onClick={onClose}
+                className={`dock-link ${active ? "is-active" : ""}`}
+                aria-current={active ? "page" : undefined}
+              >
+                <span className="dock-link-icon">
+                  <Icon size={19} />
+                </span>
+                <span className="dock-link-label">{t(item.labelKey)}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <Link href={localizedPath(lang, "login")} onClick={onClose} className="dock-login">
+          <IconLock size={17} />
+          <span>{t("nav.login")}</span>
+        </Link>
+
+        <div className="dock-contact">
+          <a className="dock-contact-item" href="mailto:contacto@omni.cu">
+            <IconMail size={15} />
+            <span>contacto@omni.cu</span>
+          </a>
+          <span className="dock-contact-item">
+            <IconPin size={15} />
+            <span>{t("brand.location")}</span>
+          </span>
         </div>
       </div>
     </div>

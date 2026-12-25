@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { fields } from "../data/catalog";
 import {
   IconGrid,
-  IconMenu,
   IconChevronDown,
   IconArrowLeft,
   IconLock,
@@ -31,7 +30,14 @@ const canonicalPath = (key: RouteKey) => localizedPath("es", key);
 const Brand = memo(function Brand() {
   return (
     <span className="brand">
-      <Img decoding="async" className="brand-logo" src="/brand/omni-logo-on-dark.svg" alt="" width={770} height={222} />
+      <Img
+        decoding="async"
+        className="brand-logo"
+        src="/brand/omni-logo-horizontal-on-dark.svg"
+        alt=""
+        width={1053}
+        height={348}
+      />
       <span className="brand-tag">Cybersecurity / Local AI</span>
     </span>
   );
@@ -90,6 +96,7 @@ const LangSwitcher = memo(function LangSwitcher() {
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={LANG_NAMES[lang]}
+        title={LANG_NAMES[lang]}
         onClick={() => setOpen((v) => !v)}
       >
         <IconGlobe size={17} />
@@ -121,6 +128,16 @@ const Footer = memo(function Footer() {
   const { t, d } = useI18n();
   return (
     <footer className="footer">
+      <Img
+        className="footer-stamp"
+        src="/brand/omni-stamp.svg"
+        alt=""
+        aria-hidden="true"
+        width={579}
+        height={504}
+        loading="lazy"
+        decoding="async"
+      />
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand-col">
@@ -129,10 +146,10 @@ const Footer = memo(function Footer() {
                 loading="lazy"
                 decoding="async"
                 className="footer-brand-logo"
-                src="/brand/omni-logo-on-light.svg"
+                src="/brand/omni-logo-stacked-on-light.svg"
                 alt="OMNI"
-                width={770}
-                height={222}
+                width={396}
+                height={427}
               />
             </div>
             <div className="footer-tagline">{t("brand.slogan")}</div>
@@ -229,6 +246,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                 else router.push(localizedPath(lang, "home"));
               }}
               aria-label={t("common.back")}
+              title={t("common.back")}
             >
               <IconArrowLeft size={18} />
             </button>
@@ -256,30 +274,43 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="header-actions">
             <button
               type="button"
-              className="icon-btn menu-btn"
-              onClick={() => setMenuOpen(true)}
-              onPointerEnter={() => void MobileMenu.preload()}
-              onFocus={() => void MobileMenu.preload()}
-              aria-label={t("nav.navigation")}
-            >
-              <IconMenu size={18} />
-            </button>
-            <button
-              type="button"
               className="icon-btn"
               onClick={() => setCatalogOpen(true)}
               onPointerEnter={() => void CatalogModal.preload()}
               onFocus={() => void CatalogModal.preload()}
               aria-label={t("nav.catalog")}
+              title={t("nav.catalog")}
             >
               <IconGrid size={17} />
               <span className="icon-btn-label">{t("nav.catalog")}</span>
             </button>
             <LangSwitcher />
-            <LocalizedLink href="/login" className="icon-btn icon-btn--accent" aria-label={t("nav.access")}>
+            <LocalizedLink
+              href="/login"
+              className="icon-btn icon-btn--accent header-login"
+              aria-label={t("nav.access")}
+              title={t("nav.access")}
+            >
               <IconLock size={16} />
               <span className="icon-btn-label">{t("nav.access")}</span>
             </LocalizedLink>
+            <button
+              type="button"
+              className={`icon-btn icon-btn--accent menu-btn ${menuOpen ? "is-open" : ""}`}
+              onClick={() => setMenuOpen((v) => !v)}
+              onPointerEnter={() => void MobileMenu.preload()}
+              onFocus={() => void MobileMenu.preload()}
+              aria-label={menuOpen ? t("nav.close") : t("nav.navigation")}
+              title={menuOpen ? t("nav.close") : t("nav.navigation")}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-dock"
+            >
+              <span className="menu-icon" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
           </div>
         </div>
       </header>

@@ -46,10 +46,10 @@ export default function AdminLoginForm() {
       <div className="card card--static admin-login-card">
         <Img
           className="admin-login-logo"
-          src="/brand/omni-logo-on-light.svg"
+          src="/brand/omni-logo-horizontal-on-light.svg"
           alt="OMNI"
-          width={770}
-          height={222}
+          width={1053}
+          height={348}
           loading="eager"
           decoding="async"
         />

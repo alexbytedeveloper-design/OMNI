@@ -23,10 +23,10 @@ export default function GlobalNotFound() {
           <div className="wrap" style={{ maxWidth: 620, textAlign: "center" }}>
             <Img
               className="auth-brand-logo"
-              src="/brand/omni-logo-on-light.svg"
+              src="/brand/omni-logo-stacked-on-light.svg"
               alt="OMNI"
-              width={770}
-              height={222}
+              width={396}
+              height={427}
               style={{ margin: "0 auto 22px" }}
             />
             <p className="meta" style={{ justifyContent: "center" }}>Error 404</p>
